@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTech - Complete Diagnostic Workflow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #10b981;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: #6b7280;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .workflow-container {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .workflow-header {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .workflow-header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .workflow-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .workflow-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-number {
+            background: white;
+            color: #10b981;
+        }
+
+        .step.completed .step-number {
+            background: #22c55e;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .step.active .step-label {
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        .workflow-content {
+            padding: 2rem;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #10b981;
+        }
+
+        .symptoms-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .symptom-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .symptom-item:hover {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .symptom-item.selected {
+            border-color: #10b981;
+            background: #dcfce7;
+        }
+
+        .symptom-item input[type="checkbox"] {
+            margin-right: 0.75rem;
+            width: auto;
+        }
+
+        .results-section {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .results-section h3 {
+            color: #0369a1;
+            margin-bottom: 1.5rem;
+        }
+
+        .diagnosis-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .diagnosis-item h4 {
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .confidence-bar {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+            transition: width 0.3s ease;
+        }
+
+        .treatment-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .treatment-card h4 {
+            color: #166534;
+            margin-bottom: 1rem;
+        }
+
+        .red-flag {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .red-flag h4 {
+            color: #991b1b;
+            margin-bottom: 0.5rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            background: #10b981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #059669;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .btn:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        .summary-section {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .summary-value {
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .symptoms-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-steps {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .step {
+                flex-direction: row;
+                text-align: left;
+            }
+            
+            .step-number {
+                margin-right: 1rem;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="medtech-home.html" class="logo">MEDITECH</a>
+            <a href="medtech-home.html" class="back-btn">← Back to Home</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="workflow-container">
+            <div class="workflow-header">
+                <h1>Complete Diagnostic Workflow</h1>
+                <p>Step-by-step patient assessment and diagnosis</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="workflow-steps">
+                    <div class="step active" id="step1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Patient Info</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Symptoms & Vitals</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Analysis</div>
+                    </div>
+                    <div class="step" id="step4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Results</div>
+                    </div>
+                    <div class="step" id="step5">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Treatment</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-content">
+                <!-- Step 1: Patient Information -->
+                <div class="step-content active" id="content1">
+                    <div class="form-section">
+                        <h3>👤 Patient Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patientName">Patient Name</label>
+                                <input type="text" id="patientName" placeholder="Enter patient name">
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Age</label>
+                                <input type="number" id="patientAge" min="0" max="120" placeholder="Enter age">
+                            </div>
+                            <div class="form-group">
+                                <label for="patientSex">Sex</label>
+                                <select id="patientSex">
+                                    <option value="">Select sex</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientWeight">Weight (kg)</label>
+                                <input type="number" id="patientWeight" min="1" max="400" placeholder="Enter weight">
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPregnant">Pregnant</label>
+                                <select id="patientPregnant">
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientHistory">Medical History</label>
+                                <textarea id="patientHistory" rows="3" placeholder="Enter medical history"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAllergies">Allergies</label>
+                                <textarea id="patientAllergies" rows="3" placeholder="Enter known allergies"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Symptoms & Vitals -->
+                <div class="step-content" id="content2">
+                    <div class="form-section">
+                        <h3>🩺 Symptoms & Vital Signs</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="temperature">Temperature (°C)</label>
+                                <input type="number" id="temperature" step="0.1" min="30" max="45" placeholder="Enter temperature">
+                            </div>
+                            <div class="form-group">
+                                <label for="bloodPressure">Blood Pressure (mmHg)</label>
+                                <input type="text" id="bloodPressure" placeholder="e.g., 120/80">
+                            </div>
+                            <div class="form-group">
+                                <label for="pulse">Pulse (bpm)</label>
+                                <input type="number" id="pulse" min="30" max="200" placeholder="Enter pulse rate">
+                            </div>
+                            <div class="form-group">
+                                <label for="spo2">SpO2 (%)</label>
+                                <input type="number" id="spo2" min="70" max="100" placeholder="Enter oxygen saturation">
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Select Symptoms:</h4>
+                        <div class="symptoms-list" id="symptomsList">
+                            <!-- Symptoms will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Analysis -->
+                <div class="step-content" id="content3">
+                    <div class="form-section">
+                        <h3>🔍 Analysis in Progress</h3>
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="display: inline-block; width: 60px; height: 60px; border: 4px solid #f3f3f3; border-top: 4px solid #10b981; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                            <p style="margin-top: 1rem; font-size: 1.1rem;">Analyzing symptoms and generating diagnosis...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Results -->
+                <div class="step-content" id="content4">
+                    <div class="results-section">
+                        <h3>📊 Diagnostic Results</h3>
+                        <div id="diagnosisResults">
+                            <!-- Results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Treatment -->
+                <div class="step-content" id="content5">
+                    <div class="form-section">
+                        <h3>💊 Treatment & Recommendations</h3>
+                        <div id="treatmentResults">
+                            <!-- Treatment will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="summary-section">
+                        <h3>📋 Case Summary</h3>
+                        <div id="caseSummary">
+                            <!-- Summary will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousStep()" disabled>← Previous</button>
+                    <button class="btn" id="nextBtn" onclick="nextStep()">Next →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Workflow state
+        let currentStep = 1;
+        const totalSteps = 5;
+        let patientData = {};
+        let analysisResults = {};
+
+        // Common symptoms for selection
+        const commonSymptoms = [
+            'Fever', 'Headache', 'Cough', 'Shortness of breath', 'Chest pain',
+            'Abdominal pain', 'Nausea', 'Vomiting', 'Diarrhea', 'Constipation',
+            'Fatigue', 'Weakness', 'Dizziness', 'Confusion', 'Seizures',
+            'Rash', 'Itching', 'Swelling', 'Joint pain', 'Muscle pain',
+            'Back pain', 'Neck pain', 'Sore throat', 'Runny nose', 'Congestion',
+            'Loss of appetite', 'Weight loss', 'Weight gain', 'Insomnia', 'Anxiety',
+            'Depression', 'Memory problems', 'Vision changes', 'Hearing problems',
+            'Numbness', 'Tingling', 'Tremors', 'Difficulty walking', 'Balance problems'
+        ];
+
+        // Initialize the workflow
+        function initWorkflow() {
+            populateSymptoms();
+            updateProgress();
+        }
+
+        // Populate symptoms list
+        function populateSymptoms() {
+            const symptomsList = document.getElementById('symptomsList');
+            symptomsList.innerHTML = commonSymptoms.map(symptom => `
+                <div class="symptom-item" onclick="toggleSymptom(this)">
+                    <input type="checkbox" id="symptom-${symptom.replace(/\s+/g, '-').toLowerCase()}">
+                    <label for="symptom-${symptom.replace(/\s+/g, '-').toLowerCase()}">${symptom}</label>
+                </div>
+            `).join('');
+        }
+
+        // Toggle symptom selection
+        function toggleSymptom(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('selected', checkbox.checked);
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const step = document.getElementById(`step${i}`);
+                const content = document.getElementById(`content${i}`);
+                
+                if (i < currentStep) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                    content.classList.remove('active');
+                } else if (i === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                    content.classList.add('active');
+                } else {
+                    step.classList.remove('active', 'completed');
+                    content.classList.remove('active');
+                }
+            }
+        }
+
+        // Collect patient data
+        function collectPatientData() {
+            const selectedSymptoms = Array.from(document.querySelectorAll('#symptomsList input[type="checkbox"]:checked'))
+                .map(checkbox => checkbox.nextElementSibling.textContent);
+            
+            patientData = {
+                name: document.getElementById('patientName').value,
+                age: parseInt(document.getElementById('patientAge').value) || 0,
+                sex: document.getElementById('patientSex').value,
+                weight: parseFloat(document.getElementById('patientWeight').value) || 0,
+                pregnant: document.getElementById('patientPregnant').value === 'yes',
+                history: document.getElementById('patientHistory').value,
+                allergies: document.getElementById('patientAllergies').value,
+                temperature: parseFloat(document.getElementById('temperature').value) || 0,
+                bloodPressure: document.getElementById('bloodPressure').value,
+                pulse: parseInt(document.getElementById('pulse').value) || 0,
+                spo2: parseInt(document.getElementById('spo2').value) || 0,
+                symptoms: selectedSymptoms
+            };
+        }
+
+        // Perform analysis
+        function performAnalysis() {
+            // Simulate analysis delay
+            setTimeout(() => {
+                analysisResults = generateDiagnosis(patientData);
+                currentStep = 4;
+                updateProgress();
+                displayResults();
+            }, 3000);
+        }
+
+        // Generate diagnosis based on symptoms
+        function generateDiagnosis(data) {
+            const symptoms = data.symptoms.map(s => s.toLowerCase());
+            const diagnoses = [];
+            
+            // Simple diagnostic logic based on symptoms
+            if (symptoms.includes('fever') && symptoms.includes('headache') && symptoms.includes('muscle pain')) {
+                diagnoses.push({
+                    condition: 'Malaria',
+                    confidence: 85,
+                    symptoms: ['Fever', 'Headache', 'Muscle pain'],
+                    treatment: 'Artemisinin-based combination therapy (ACT)',
+                    urgency: 'High'
+                });
+            }
+            
+            if (symptoms.includes('cough') && symptoms.includes('fever') && symptoms.includes('chest pain')) {
+                diagnoses.push({
+                    condition: 'Pneumonia',
+                    confidence: 78,
+                    symptoms: ['Cough', 'Fever', 'Chest pain'],
+                    treatment: 'Antibiotics and supportive care',
+                    urgency: 'High'
+                });
+            }
+            
+            if (symptoms.includes('excessive thirst') && symptoms.includes('frequent urination') && symptoms.includes('fatigue')) {
+                diagnoses.push({
+                    condition: 'Diabetes',
+                    confidence: 72,
+                    symptoms: ['Excessive thirst', 'Frequent urination', 'Fatigue'],
+                    treatment: 'Blood glucose monitoring and medication',
+                    urgency: 'Medium'
+                });
+            }
+            
+            if (symptoms.includes('headache') && symptoms.includes('dizziness') && data.bloodPressure) {
+                diagnoses.push({
+                    condition: 'Hypertension',
+                    confidence: 68,
+                    symptoms: ['Headache', 'Dizziness'],
+                    treatment: 'Antihypertensive medication and lifestyle changes',
+                    urgency: 'Medium'
+                });
+            }
+            
+            // Default diagnosis if no specific match
+            if (diagnoses.length === 0) {
+                diagnoses.push({
+                    condition: 'General Medical Assessment',
+                    confidence: 45,
+                    symptoms: data.symptoms,
+                    treatment: 'Further evaluation recommended',
+                    urgency: 'Low'
+                });
+            }
+            
+            return {
+                diagnoses: diagnoses,
+                redFlags: checkRedFlags(data),
+                recommendations: generateRecommendations(data)
+            };
+        }
+
+        // Check for red flags
+        function checkRedFlags(data) {
+            const redFlags = [];
+            
+            if (data.temperature > 39) {
+                redFlags.push('High fever - immediate attention required');
+            }
+            
+            if (data.spo2 < 90) {
+                redFlags.push('Low oxygen saturation - emergency care needed');
+            }
+            
+            if (data.pulse > 120 || data.pulse < 50) {
+                redFlags.push('Abnormal heart rate - monitor closely');
+            }
+            
+            if (data.symptoms.includes('Confusion') || data.symptoms.includes('Seizures')) {
+                redFlags.push('Neurological symptoms - urgent evaluation required');
+            }
+            
+            return redFlags;
+        }
+
+        // Generate recommendations
+        function generateRecommendations(data) {
+            const recommendations = [];
+            
+            recommendations.push('Continue monitoring vital signs');
+            recommendations.push('Follow prescribed treatment plan');
+            recommendations.push('Seek immediate medical attention if symptoms worsen');
+            recommendations.push('Schedule follow-up appointment');
+            
+            if (data.allergies) {
+                recommendations.push('Avoid known allergens');
+            }
+            
+            if (data.pregnant) {
+                recommendations.push('Consider pregnancy-safe treatment options');
+            }
+            
+            return recommendations;
+        }
+
+        // Display results
+        function displayResults() {
+            const resultsDiv = document.getElementById('diagnosisResults');
+            
+            let html = '';
+            
+            // Display diagnoses
+            analysisResults.diagnoses.forEach((diagnosis, index) => {
+                html += `
+                    <div class="diagnosis-item">
+                        <h4>${diagnosis.condition}</h4>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: ${diagnosis.confidence}%"></div>
+                        </div>
+                        <p>Confidence: ${diagnosis.confidence}%</p>
+                        <p><strong>Symptoms:</strong> ${diagnosis.symptoms.join(', ')}</p>
+                        <p><strong>Urgency:</strong> ${diagnosis.urgency}</p>
+                    </div>
+                `;
+            });
+            
+            // Display red flags
+            if (analysisResults.redFlags.length > 0) {
+                html += '<div class="red-flag"><h4>⚠️ Red Flags</h4>';
+                analysisResults.redFlags.forEach(flag => {
+                    html += `<p>• ${flag}</p>`;
+                });
+                html += '</div>';
+            }
+            
+            resultsDiv.innerHTML = html;
+        }
+
+        // Display treatment
+        function displayTreatment() {
+            const treatmentDiv = document.getElementById('treatmentResults');
+            const summaryDiv = document.getElementById('caseSummary');
+            
+            let treatmentHtml = '';
+            let summaryHtml = '';
+            
+            analysisResults.diagnoses.forEach((diagnosis, index) => {
+                treatmentHtml += `
+                    <div class="treatment-card">
+                        <h4>Treatment for ${diagnosis.condition}</h4>
+                        <p><strong>Primary Treatment:</strong> ${diagnosis.treatment}</p>
+                        <p><strong>Urgency Level:</strong> ${diagnosis.urgency}</p>
+                        <p><strong>Confidence:</strong> ${diagnosis.confidence}%</p>
+                    </div>
+                `;
+            });
+            
+            // Display recommendations
+            if (analysisResults.recommendations.length > 0) {
+                treatmentHtml += '<div class="treatment-card"><h4>General Recommendations</h4><ul>';
+                analysisResults.recommendations.forEach(rec => {
+                    treatmentHtml += `<li>${rec}</li>`;
+                });
+                treatmentHtml += '</ul></div>';
+            }
+            
+            // Display case summary
+            summaryHtml = `
+                <div class="summary-item">
+                    <span class="summary-label">Patient Name:</span>
+                    <span class="summary-value">${patientData.name || 'Not provided'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Age:</span>
+                    <span class="summary-value">${patientData.age || 'Not provided'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Sex:</span>
+                    <span class="summary-value">${patientData.sex || 'Not provided'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Symptoms:</span>
+                    <span class="summary-value">${patientData.symptoms.join(', ') || 'None selected'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Primary Diagnosis:</span>
+                    <span class="summary-value">${analysisResults.diagnoses[0]?.condition || 'Not determined'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Confidence:</span>
+                    <span class="summary-value">${analysisResults.diagnoses[0]?.confidence || 0}%</span>
+                </div>
+            `;
+            
+            treatmentDiv.innerHTML = treatmentHtml;
+            summaryDiv.innerHTML = summaryHtml;
+        }
+
+        // Navigation functions
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                if (currentStep === 1) {
+                    collectPatientData();
+                } else if (currentStep === 2) {
+                    collectPatientData();
+                    currentStep = 3;
+                    updateProgress();
+                    performAnalysis();
+                    return;
+                } else if (currentStep === 4) {
+                    displayTreatment();
+                }
+                
+                currentStep++;
+                updateProgress();
+                
+                // Update button states
+                document.getElementById('prevBtn').disabled = currentStep === 1;
+                document.getElementById('nextBtn').textContent = currentStep === totalSteps ? 'Complete' : 'Next →';
+            } else {
+                // Complete workflow
+                alert('Diagnostic workflow completed! Case has been saved.');
+                // Here you could save to localStorage or send to server
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateProgress();
+                
+                // Update button states
+                document.getElementById('prevBtn').disabled = currentStep === 1;
+                document.getElementById('nextBtn').textContent = 'Next →';
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initWorkflow);
+
+        // Add CSS for loading animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

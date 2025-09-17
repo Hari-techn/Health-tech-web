@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTech Data Viewer - Storage Inspector</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .data-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+            border-left: 4px solid #10b981;
+        }
+        
+        .data-section h3 {
+            color: #10b981;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .storage-type {
+            background: #3b82f6;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .data-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .data-key {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .data-value {
+            background: #f3f4f6;
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .data-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #6b7280;
+            padding: 2rem;
+            font-style: italic;
+        }
+        
+        .json-viewer {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .warning {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info {
+            background: #dbeafe;
+            border: 1px solid #3b82f6;
+            color: #1e40af;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="medtech-home.html" class="back-link">← Back to MedTech Home</a>
+        
+        <h1>🗄️ MedTech Data Storage Viewer</h1>
+        
+        <div class="warning">
+            <strong>⚠️ Important:</strong> This tool shows all data stored in your browser. Be careful when clearing data as it cannot be recovered.
+        </div>
+        
+        <div class="info">
+            <strong>ℹ️ Data Storage Locations:</strong><br>
+            • <strong>localStorage</strong>: Persistent data that survives browser restarts<br>
+            • <strong>sessionStorage</strong>: Temporary data that clears when browser closes<br>
+            • <strong>CSV Files</strong>: External data files loaded by the application
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn" onclick="refreshData()">🔄 Refresh Data</button>
+            <button class="btn btn-secondary" onclick="exportData()">📥 Export All Data</button>
+            <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+            <button class="btn btn-secondary" onclick="clearSessionData()">🧹 Clear Session Data</button>
+        </div>
+        
+        <div class="data-stats" id="data-stats">
+            <!-- Stats will be populated here -->
+        </div>
+        
+        <div class="data-section">
+            <h3>
+                💾 Local Storage Data
+                <span class="storage-type">Persistent</span>
+            </h3>
+            <div id="localStorage-data">
+                <!-- LocalStorage data will be populated here -->
+            </div>
+        </div>
+        
+        <div class="data-section">
+            <h3>
+                🗂️ Session Storage Data
+                <span class="storage-type">Temporary</span>
+            </h3>
+            <div id="sessionStorage-data">
+                <!-- SessionStorage data will be populated here -->
+            </div>
+        </div>
+        
+        <div class="data-section">
+            <h3>
+                📄 External Data Files
+                <span class="storage-type">CSV/JSON</span>
+            </h3>
+            <div id="external-data">
+                <!-- External data info will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function refreshData() {
+            loadDataStats();
+            loadLocalStorageData();
+            loadSessionStorageData();
+            loadExternalDataInfo();
+        }
+        
+        function loadDataStats() {
+            const statsContainer = document.getElementById('data-stats');
+            
+            // Count localStorage items
+            let localStorageCount = 0;
+            let localStorageSize = 0;
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    localStorageCount++;
+                    localStorageSize += localStorage[key].length;
+                }
+            }
+            
+            // Count sessionStorage items
+            let sessionStorageCount = 0;
+            let sessionStorageSize = 0;
+            for (let key in sessionStorage) {
+                if (sessionStorage.hasOwnProperty(key)) {
+                    sessionStorageCount++;
+                    sessionStorageSize += sessionStorage[key].length;
+                }
+            }
+            
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${localStorageCount}</div>
+                    <div class="stat-label">LocalStorage Items</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${(localStorageSize / 1024).toFixed(1)} KB</div>
+                    <div class="stat-label">LocalStorage Size</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${sessionStorageCount}</div>
+                    <div class="stat-label">SessionStorage Items</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${(sessionStorageSize / 1024).toFixed(1)} KB</div>
+                    <div class="stat-label">SessionStorage Size</div>
+                </div>
+            `;
+        }
+        
+        function loadLocalStorageData() {
+            const container = document.getElementById('localStorage-data');
+            const medtechKeys = [];
+            
+            // Get all localStorage keys
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    medtechKeys.push(key);
+                }
+            }
+            
+            if (medtechKeys.length === 0) {
+                container.innerHTML = '<div class="empty-state">No data found in localStorage</div>';
+                return;
+            }
+            
+            let html = '';
+            medtechKeys.forEach(key => {
+                const value = localStorage.getItem(key);
+                let formattedValue = value;
+                
+                // Try to parse as JSON for better formatting
+                try {
+                    const parsed = JSON.parse(value);
+                    formattedValue = JSON.stringify(parsed, null, 2);
+                } catch (e) {
+                    // Keep as string if not valid JSON
+                }
+                
+                html += `
+                    <div class="data-item">
+                        <div class="data-key">${key}</div>
+                        <div class="data-value">${formattedValue}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function loadSessionStorageData() {
+            const container = document.getElementById('sessionStorage-data');
+            const sessionKeys = [];
+            
+            // Get all sessionStorage keys
+            for (let key in sessionStorage) {
+                if (sessionStorage.hasOwnProperty(key)) {
+                    sessionKeys.push(key);
+                }
+            }
+            
+            if (sessionKeys.length === 0) {
+                container.innerHTML = '<div class="empty-state">No data found in sessionStorage</div>';
+                return;
+            }
+            
+            let html = '';
+            sessionKeys.forEach(key => {
+                const value = sessionStorage.getItem(key);
+                let formattedValue = value;
+                
+                // Try to parse as JSON for better formatting
+                try {
+                    const parsed = JSON.parse(value);
+                    formattedValue = JSON.stringify(parsed, null, 2);
+                } catch (e) {
+                    // Keep as string if not valid JSON
+                }
+                
+                html += `
+                    <div class="data-item">
+                        <div class="data-key">${key}</div>
+                        <div class="data-value">${formattedValue}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function loadExternalDataInfo() {
+            const container = document.getElementById('external-data');
+            
+            const externalFiles = [
+                { name: 'mentalhealth.csv', description: 'Mental health conditions database', type: 'CSV' },
+                { name: 'mental-health-data.js', description: 'Mental health data processor', type: 'JavaScript' },
+                { name: 'chatbot-knowledge-base.js', description: 'Chatbot knowledge base', type: 'JavaScript' },
+                { name: 'diagnostic-guide.js', description: 'Diagnostic guides for diseases', type: 'JavaScript' }
+            ];
+            
+            let html = '';
+            externalFiles.forEach(file => {
+                html += `
+                    <div class="data-item">
+                        <div class="data-key">${file.name} <span class="storage-type">${file.type}</span></div>
+                        <div class="data-value">${file.description}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function exportData() {
+            const data = {
+                localStorage: {},
+                sessionStorage: {},
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent
+            };
+            
+            // Export localStorage
+            for (let key in localStorage) {
+                if (localStorage.hasOwnProperty(key)) {
+                    try {
+                        data.localStorage[key] = JSON.parse(localStorage.getItem(key));
+                    } catch (e) {
+                        data.localStorage[key] = localStorage.getItem(key);
+                    }
+                }
+            }
+            
+            // Export sessionStorage
+            for (let key in sessionStorage) {
+                if (sessionStorage.hasOwnProperty(key)) {
+                    try {
+                        data.sessionStorage[key] = JSON.parse(sessionStorage.getItem(key));
+                    } catch (e) {
+                        data.sessionStorage[key] = sessionStorage.getItem(key);
+                    }
+                }
+            }
+            
+            // Create and download file
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `medtech-data-export-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function clearAllData() {
+            if (confirm('⚠️ This will delete ALL stored data including patient cases, settings, and login information. This cannot be undone. Are you sure?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                alert('All data has been cleared.');
+                refreshData();
+            }
+        }
+        
+        function clearSessionData() {
+            if (confirm('This will clear only session data (login information, temporary data). Are you sure?')) {
+                sessionStorage.clear();
+                alert('Session data has been cleared.');
+                refreshData();
+            }
+        }
+        
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', refreshData);
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Login Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #console-output { background: #f8f9fa; padding: 10px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Google Login Debug Test</h1>
+    
+    <div class="test-section" id="api-status">
+        <h3>1. Google API Status</h3>
+        <div id="api-check">Checking...</div>
+    </div>
+    
+    <div class="test-section" id="client-status">
+        <h3>2. Client ID Test</h3>
+        <div id="client-check">Checking...</div>
+    </div>
+    
+    <div class="test-section" id="button-status">
+        <h3>3. Button Test</h3>
+        <button id="test-google-btn">Test Google Sign-In</button>
+        <div id="button-result">Click the button above</div>
+    </div>
+    
+    <div class="test-section">
+        <h3>4. Console Output</h3>
+        <div id="console-output">Loading...</div>
+    </div>
+    
+    <div class="test-section">
+        <h3>5. Manual Test</h3>
+        <button onclick="manualTest()">Run Manual Test</button>
+        <div id="manual-result"></div>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        const CLIENT_ID = '941490931919-l2cusk1it1g2upkkseq80ilvqqbmt35b.apps.googleusercontent.com';
+        let consoleOutput = [];
+        
+        // Override console.log to capture output
+        const originalLog = console.log;
+        const originalError = console.error;
+        console.log = function(...args) {
+            consoleOutput.push('LOG: ' + args.join(' '));
+            originalLog.apply(console, args);
+            updateConsoleOutput();
+        };
+        console.error = function(...args) {
+            consoleOutput.push('ERROR: ' + args.join(' '));
+            originalError.apply(console, args);
+            updateConsoleOutput();
+        };
+        
+        function updateConsoleOutput() {
+            document.getElementById('console-output').textContent = consoleOutput.join('\n');
+        }
+        
+        function updateStatus(elementId, message, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.parentElement.className = isSuccess ? 'test-section success' : 'test-section error';
+        }
+        
+        // Test 1: Check if Google API is loaded
+        function checkGoogleAPI() {
+            console.log('Checking Google API...');
+            
+            if (typeof google !== 'undefined') {
+                console.log('Google object found');
+                if (google.accounts) {
+                    console.log('Google accounts API found');
+                    updateStatus('api-check', '✅ Google API loaded successfully', true);
+                    return true;
+                } else {
+                    console.error('Google accounts API not found');
+                    updateStatus('api-check', '❌ Google accounts API not available', false);
+                    return false;
+                }
+            } else {
+                console.error('Google object not found');
+                updateStatus('api-check', '❌ Google API not loaded', false);
+                return false;
+            }
+        }
+        
+        // Test 2: Check Client ID
+        function checkClientID() {
+            console.log('Checking Client ID...');
+            console.log('Client ID:', CLIENT_ID);
+            
+            if (CLIENT_ID && CLIENT_ID.includes('.apps.googleusercontent.com')) {
+                updateStatus('client-check', '✅ Client ID format looks correct', true);
+                return true;
+            } else {
+                updateStatus('client-check', '❌ Client ID format is incorrect', false);
+                return false;
+            }
+        }
+        
+        // Test 3: Initialize Google Sign-In
+        function initializeGoogleSignIn() {
+            console.log('Initializing Google Sign-In...');
+            
+            try {
+                google.accounts.id.initialize({
+                    client_id: CLIENT_ID,
+                    callback: handleGoogleSignIn,
+                    auto_select: false,
+                    cancel_on_tap_outside: true
+                });
+                console.log('Google Sign-In initialized successfully');
+                updateStatus('button-result', '✅ Google Sign-In initialized successfully', true);
+                return true;
+            } catch (error) {
+                console.error('Error initializing Google Sign-In:', error);
+                updateStatus('button-result', '❌ Error: ' + error.message, false);
+                return false;
+            }
+        }
+        
+        // Handle Google Sign-In response
+        function handleGoogleSignIn(response) {
+            console.log('Google Sign-In response received');
+            console.log('Response:', response);
+            
+            try {
+                const payload = JSON.parse(atob(response.credential.split('.')[1]));
+                console.log('Decoded payload:', payload);
+                updateStatus('button-result', '✅ Google Sign-In successful! User: ' + payload.name, true);
+            } catch (error) {
+                console.error('Error decoding response:', error);
+                updateStatus('button-result', '❌ Error decoding response: ' + error.message, false);
+            }
+        }
+        
+        // Manual test function
+        function manualTest() {
+            console.log('Running manual test...');
+            
+            if (typeof google !== 'undefined' && google.accounts) {
+                try {
+                    google.accounts.id.prompt();
+                    updateStatus('manual-result', '✅ Google Sign-In prompt opened', true);
+                } catch (error) {
+                    console.error('Error opening prompt:', error);
+                    updateStatus('manual-result', '❌ Error: ' + error.message, false);
+                }
+            } else {
+                updateStatus('manual-result', '❌ Google API not available', false);
+            }
+        }
+        
+        // Set up button click handler
+        document.getElementById('test-google-btn').addEventListener('click', function() {
+            console.log('Test button clicked');
+            
+            if (checkGoogleAPI()) {
+                if (initializeGoogleSignIn()) {
+                    try {
+                        google.accounts.id.prompt();
+                        console.log('Google Sign-In prompt opened');
+                    } catch (error) {
+                        console.error('Error opening prompt:', error);
+                        updateStatus('button-result', '❌ Error opening prompt: ' + error.message, false);
+                    }
+                }
+            }
+        });
+        
+        // Run initial checks
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, starting tests...');
+            
+            // Check Client ID first
+            checkClientID();
+            
+            // Wait for Google API to load
+            let attempts = 0;
+            const maxAttempts = 50; // 5 seconds
+            
+            const checkInterval = setInterval(() => {
+                attempts++;
+                
+                if (checkGoogleAPI()) {
+                    clearInterval(checkInterval);
+                    initializeGoogleSignIn();
+                } else if (attempts >= maxAttempts) {
+                    clearInterval(checkInterval);
+                    console.error('Google API failed to load after 5 seconds');
+                    updateStatus('api-check', '❌ Google API failed to load after 5 seconds', false);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

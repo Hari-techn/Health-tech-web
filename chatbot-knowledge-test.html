@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Chatbot Knowledge Test - MedTech</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #10b981;
+            margin-top: 0;
+        }
+        
+        .test-queries {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .query-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .query-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .response-area {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            min-height: 200px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .status.loading {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .language-selector {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .language-selector select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 1rem;
+        }
+        
+        .category-section {
+            margin-bottom: 2rem;
+        }
+        
+        .category-title {
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .category-content {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 0 0 0.5rem 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-top: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="medtech-home.html" class="back-link">← Back to MedTech Home</a>
+        
+        <h1>🤖 Enhanced Chatbot Knowledge Test</h1>
+        
+        <div id="status" class="status loading">Loading chatbot knowledge base...</div>
+        
+        <div class="language-selector">
+            <label for="language-select">Test Language: </label>
+            <select id="language-select" onchange="changeLanguage()">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+            </select>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Knowledge Base Status</h3>
+            <div id="knowledge-status">Checking knowledge base...</div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🏥 MedTech Platform Queries</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('what is medtech')">What is MedTech?</button>
+                    <button class="query-btn" onclick="testQuery('medtech features')">MedTech Features</button>
+                    <button class="query-btn" onclick="testQuery('about medtech')">About MedTech</button>
+                    <button class="query-btn" onclick="testQuery('medtech mission')">MedTech Mission</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🌡️ Fever & Temperature</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('fever symptoms')">Fever Symptoms</button>
+                    <button class="query-btn" onclick="testQuery('fever treatment')">Fever Treatment</button>
+                    <button class="query-btn" onclick="testQuery('high temperature')">High Temperature</button>
+                    <button class="query-btn" onclick="testQuery('fever causes')">Fever Causes</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🤕 Headache & Head Pain</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('headache types')">Headache Types</button>
+                    <button class="query-btn" onclick="testQuery('headache treatment')">Headache Treatment</button>
+                    <button class="query-btn" onclick="testQuery('migraine')">Migraine</button>
+                    <button class="query-btn" onclick="testQuery('head pain')">Head Pain</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🤧 Cough & Respiratory</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('cough types')">Cough Types</button>
+                    <button class="query-btn" onclick="testQuery('cough treatment')">Cough Treatment</button>
+                    <button class="query-btn" onclick="testQuery('dry cough')">Dry Cough</button>
+                    <button class="query-btn" onclick="testQuery('wet cough')">Wet Cough</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🩹 Pain Management</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('pain types')">Pain Types</button>
+                    <button class="query-btn" onclick="testQuery('pain management')">Pain Management</button>
+                    <button class="query-btn" onclick="testQuery('chronic pain')">Chronic Pain</button>
+                    <button class="query-btn" onclick="testQuery('acute pain')">Acute Pain</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🚨 Emergency Situations</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('emergency signs')">Emergency Signs</button>
+                    <button class="query-btn" onclick="testQuery('emergency response')">Emergency Response</button>
+                    <button class="query-btn" onclick="testQuery('first aid')">First Aid</button>
+                    <button class="query-btn" onclick="testQuery('urgent care')">Urgent Care</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🩸 Diabetes & Blood Sugar</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('diabetes types')">Diabetes Types</button>
+                    <button class="query-btn" onclick="testQuery('diabetes symptoms')">Diabetes Symptoms</button>
+                    <button class="query-btn" onclick="testQuery('blood sugar')">Blood Sugar</button>
+                    <button class="query-btn" onclick="testQuery('diabetes management')">Diabetes Management</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🩸 Blood Pressure</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('blood pressure levels')">BP Levels</button>
+                    <button class="query-btn" onclick="testQuery('hypertension')">Hypertension</button>
+                    <button class="query-btn" onclick="testQuery('high blood pressure')">High BP</button>
+                    <button class="query-btn" onclick="testQuery('blood pressure management')">BP Management</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="category-section">
+            <h3 class="category-title">🌐 Multilingual Test</h3>
+            <div class="category-content">
+                <div class="test-queries">
+                    <button class="query-btn" onclick="testQuery('बुखार के लक्षण')">बुखार (Hindi)</button>
+                    <button class="query-btn" onclick="testQuery('காய்ச்சல் அறிகுறிகள்')">காய்ச்சல் (Tamil)</button>
+                    <button class="query-btn" onclick="testQuery('జ్వరం లక్షణాలు')">జ్వరం (Telugu)</button>
+                    <button class="query-btn" onclick="testQuery('জ্বরের লক্ষণ')">জ্বর (Bengali)</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>💬 Test Response</h3>
+            <div class="response-area" id="response-area">
+                Click any button above to see the chatbot's enhanced response...
+            </div>
+        </div>
+    </div>
+
+    <script src="chatbot-knowledge-base.js"></script>
+    <script>
+        let currentTestLanguage = 'en';
+        let chatbotKnowledgeBase;
+        
+        async function initTest() {
+            try {
+                chatbotKnowledgeBase = window.chatbotKnowledgeBase;
+                
+                document.getElementById('status').className = 'status success';
+                document.getElementById('status').textContent = '✅ Chatbot knowledge base loaded successfully!';
+                
+                document.getElementById('knowledge-status').innerHTML = `
+                    <strong>📚 Knowledge Base Statistics:</strong><br>
+                    • MedTech platform information<br>
+                    • Fever & temperature management<br>
+                    • Headache types and treatment<br>
+                    • Cough and respiratory care<br>
+                    • Pain management strategies<br>
+                    • Emergency response protocols<br>
+                    • Diabetes information<br>
+                    • Blood pressure management<br>
+                    • Multilingual support (5 languages)<br>
+                    • Last updated: ${new Date().toLocaleString()}
+                `;
+                
+            } catch (error) {
+                document.getElementById('status').className = 'status error';
+                document.getElementById('status').textContent = '❌ Error loading knowledge base: ' + error.message;
+                
+                document.getElementById('knowledge-status').innerHTML = `
+                    <strong>⚠️ Error:</strong><br>
+                    Could not load chatbot knowledge base: ${error.message}
+                `;
+            }
+        }
+        
+        function changeLanguage() {
+            const select = document.getElementById('language-select');
+            currentTestLanguage = select.value;
+            document.getElementById('response-area').textContent = `Language changed to: ${select.options[select.selectedIndex].text}\n\nClick any button above to test responses in this language...`;
+        }
+        
+        function testQuery(query) {
+            const responseArea = document.getElementById('response-area');
+            responseArea.textContent = `Processing query: "${query}" in ${currentTestLanguage}...`;
+            
+            setTimeout(() => {
+                try {
+                    const response = chatbotKnowledgeBase.getResponse(query, currentTestLanguage);
+                    
+                    if (response) {
+                        responseArea.textContent = response;
+                    } else {
+                        responseArea.textContent = `No specific response found for: "${query}"\n\nThis might be a general query or the topic is not in our knowledge base.\n\nTry using more specific keywords like:\n• "fever symptoms"\n• "headache treatment"\n• "what is medtech"\n• "emergency signs"`;
+                    }
+                } catch (error) {
+                    responseArea.textContent = 'Error processing query: ' + error.message;
+                }
+            }, 500);
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Login Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Google Login Debug</h1>
+    
+    <div id="results"></div>
+    
+    <button onclick="testGoogle()">Test Google Login</button>
+    <button onclick="checkConsole()">Check Console</button>
+    
+    <div id="console-output"></div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        const CLIENT_ID = '941490931919-4d74d3n7qdrcok6lpnadfqakru3f4qll.apps.googleusercontent.com';
+        
+        function addResult(message, isSuccess = true) {
+            const div = document.createElement('div');
+            div.className = 'test ' + (isSuccess ? 'success' : 'error');
+            div.innerHTML = message;
+            document.getElementById('results').appendChild(div);
+        }
+        
+        function testGoogle() {
+            document.getElementById('results').innerHTML = '';
+            
+            // Test 1: Check if Google object exists
+            if (typeof google === 'undefined') {
+                addResult('❌ Google object not found - API not loaded', false);
+                return;
+            }
+            addResult('✅ Google object found', true);
+            
+            // Test 2: Check if accounts API exists
+            if (!google.accounts) {
+                addResult('❌ Google accounts API not found', false);
+                return;
+            }
+            addResult('✅ Google accounts API found', true);
+            
+            // Test 3: Check Client ID
+            if (!CLIENT_ID || !CLIENT_ID.includes('.apps.googleusercontent.com')) {
+                addResult('❌ Client ID is invalid', false);
+                return;
+            }
+            addResult('✅ Client ID looks valid: ' + CLIENT_ID, true);
+            
+            // Test 4: Try to initialize
+            try {
+                google.accounts.id.initialize({
+                    client_id: CLIENT_ID,
+                    callback: function(response) {
+                        addResult('✅ Google Sign-In successful!', true);
+                        console.log('Response:', response);
+                    },
+                    auto_select: false
+                });
+                addResult('✅ Google Sign-In initialized successfully', true);
+                
+                // Test 5: Try to prompt
+                try {
+                    google.accounts.id.prompt();
+                    addResult('✅ Google Sign-In prompt opened', true);
+                } catch (error) {
+                    addResult('❌ Error opening prompt: ' + error.message, false);
+                }
+                
+            } catch (error) {
+                addResult('❌ Error initializing: ' + error.message, false);
+            }
+        }
+        
+        function checkConsole() {
+            const output = document.getElementById('console-output');
+            output.innerHTML = '<h3>Console Check:</h3>';
+            
+            // Check various Google objects
+            const checks = [
+                { name: 'google', value: typeof google },
+                { name: 'google.accounts', value: typeof google?.accounts },
+                { name: 'google.accounts.id', value: typeof google?.accounts?.id },
+                { name: 'gapi', value: typeof gapi },
+                { name: 'window.google', value: typeof window.google }
+            ];
+            
+            checks.forEach(check => {
+                const div = document.createElement('div');
+                div.innerHTML = `${check.name}: ${check.value}`;
+                output.appendChild(div);
+            });
+        }
+        
+        // Auto-run when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                addResult('🔄 Page loaded, checking Google API...', true);
+                testGoogle();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

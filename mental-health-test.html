@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Chatbot Test - MedTech</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #10b981;
+            margin-top: 0;
+        }
+        
+        .test-queries {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .query-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .query-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .response-area {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            min-height: 100px;
+            overflow-y: auto;
+        }
+        
+        .status {
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .status.loading {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="medtech-home.html" class="back-link">← Back to MedTech Home</a>
+        
+        <h1>🧠 Mental Health Chatbot Test</h1>
+        
+        <div id="status" class="status loading">Loading mental health data...</div>
+        
+        <div class="test-section">
+            <h3>📊 Data Status</h3>
+            <div id="data-status">Checking CSV data...</div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔍 Test Mental Health Queries</h3>
+            <p>Click any button below to test the chatbot's mental health responses:</p>
+            
+            <div class="test-queries">
+                <button class="query-btn" onclick="testQuery('anxiety')">Anxiety</button>
+                <button class="query-btn" onclick="testQuery('depression')">Depression</button>
+                <button class="query-btn" onclick="testQuery('bipolar disorder')">Bipolar Disorder</button>
+                <button class="query-btn" onclick="testQuery('ptsd')">PTSD</button>
+                <button class="query-btn" onclick="testQuery('ocd')">OCD</button>
+                <button class="query-btn" onclick="testQuery('adhd')">ADHD</button>
+                <button class="query-btn" onclick="testQuery('schizophrenia')">Schizophrenia</button>
+                <button class="query-btn" onclick="testQuery('eating disorder')">Eating Disorder</button>
+                <button class="query-btn" onclick="testQuery('substance abuse')">Substance Abuse</button>
+                <button class="query-btn" onclick="testQuery('sleep disorder')">Sleep Disorder</button>
+                <button class="query-btn" onclick="testQuery('suicide')">Suicide Crisis</button>
+                <button class="query-btn" onclick="testQuery('mental health')">General Mental Health</button>
+            </div>
+            
+            <div class="response-area" id="response-area">
+                Click a button above to see the chatbot's response...
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🌐 Multilingual Test</h3>
+            <p>Test mental health queries in different languages:</p>
+            
+            <div class="test-queries">
+                <button class="query-btn" onclick="testQuery('चिंता')">चिंता (Hindi)</button>
+                <button class="query-btn" onclick="testQuery('கவலை')">கவலை (Tamil)</button>
+                <button class="query-btn" onclick="testQuery('ఆందోళన')">ఆందోళన (Telugu)</button>
+                <button class="query-btn" onclick="testQuery('উদ্বেগ')">উদ্বেগ (Bengali)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="mental-health-data.js"></script>
+    <script>
+        let mentalHealthData;
+        
+        async function initTest() {
+            try {
+                mentalHealthData = window.mentalHealthData;
+                await mentalHealthData.loadData();
+                
+                document.getElementById('status').className = 'status success';
+                document.getElementById('status').textContent = '✅ Mental health data loaded successfully!';
+                
+                document.getElementById('data-status').innerHTML = `
+                    <strong>📈 Data Statistics:</strong><br>
+                    • Total conditions: ${mentalHealthData.data.length}<br>
+                    • Data source: ${mentalHealthData.loaded ? 'CSV File' : 'Fallback Data'}<br>
+                    • Last updated: ${new Date().toLocaleString()}
+                `;
+                
+            } catch (error) {
+                document.getElementById('status').className = 'status error';
+                document.getElementById('status').textContent = '❌ Error loading mental health data: ' + error.message;
+                
+                document.getElementById('data-status').innerHTML = `
+                    <strong>⚠️ Fallback Mode:</strong><br>
+                    Using built-in mental health data as CSV could not be loaded.
+                `;
+            }
+        }
+        
+        function testQuery(query) {
+            const responseArea = document.getElementById('response-area');
+            responseArea.textContent = 'Processing query: "' + query + '"...';
+            
+            setTimeout(() => {
+                try {
+                    const response = mentalHealthData.getMentalHealthResponse(query);
+                    
+                    if (response) {
+                        responseArea.textContent = formatResponse(response);
+                    } else {
+                        responseArea.textContent = 'No specific mental health data found for: "' + query + '"\n\nThis might be a general query or the condition is not in our database.';
+                    }
+                } catch (error) {
+                    responseArea.textContent = 'Error processing query: ' + error.message;
+                }
+            }, 500);
+        }
+        
+        function formatResponse(response) {
+            if (response.type === 'condition_info') {
+                return `🧠 CONDITION: ${response.condition}
+
+📋 SYMPTOMS:
+${response.symptoms}
+
+💊 TREATMENT OPTIONS:
+${response.treatment}
+
+🏠 SELF-CARE TIPS:
+${response.self_care}
+
+⚠️ EMERGENCY SIGNS:
+${response.emergency_signs}
+
+📞 RESOURCES:
+${response.resources}
+
+---
+Note: This is for informational purposes only. 
+Please consult with a mental health professional for proper diagnosis and treatment.`;
+            } else if (response.type === 'general_advice') {
+                return `🧠 MENTAL HEALTH SUPPORT
+
+${response.message}
+
+📞 CRISIS RESOURCES:
+${response.resources}
+
+---
+Remember: It's okay to ask for help. 
+Mental health is just as important as physical health.`;
+            }
+            return response.message || 'Mental health support information is available.';
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>

@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTech - AI-Powered Healthcare Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #10b981;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        .search-container {
+            position: relative;
+            margin-right: 1rem;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem;
+            padding-right: 3rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            width: 300px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #10b981;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+
+        .language-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .language-select:focus {
+            border-color: #10b981;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-toggle {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatbot-toggle:hover {
+            background: #059669;
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            border: 1px solid #e5e7eb;
+        }
+
+        .chatbot-container.show {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem;
+            border-radius: 1rem 1rem 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .chatbot-avatar {
+            font-size: 1.5rem;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chatbot-message {
+            display: flex;
+            flex-direction: column;
+            max-width: 80%;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+        }
+
+        .message-content {
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .bot-message .message-content {
+            background: #f3f4f6;
+            color: #374151;
+            border-bottom-left-radius: 0.25rem;
+        }
+
+        .user-message .message-content {
+            background: #10b981;
+            color: white;
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+            padding: 0 0.5rem;
+        }
+
+        .user-message .message-time {
+            text-align: right;
+        }
+
+        .chatbot-input-container {
+            padding: 1rem;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+            border-radius: 0 0 1rem 1rem;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-action-btn:hover {
+            background: #d1d5db;
+            transform: translateY(-1px);
+        }
+
+        .chatbot-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            outline: none;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .chatbot-input:focus {
+            border-color: #10b981;
+        }
+
+        .chatbot-send {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-send:hover {
+            background: #059669;
+        }
+
+        .chatbot-send:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Responsive chatbot */
+        @media (max-width: 768px) {
+            .chatbot-container {
+                width: calc(100vw - 2rem);
+                height: calc(100vh - 2rem);
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        .customers-btn {
+            background: #8b5cf6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .customers-btn:hover {
+            background: #7c3aed;
+        }
+
+        .user-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f8fafc;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .user-display img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-display span {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        #logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        #logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            margin-bottom: 3rem;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.5rem;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            background: #10b981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #059669;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .diagnosis-form {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #10b981;
+        }
+
+        .checklist {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .checklist h4 {
+            color: #166534;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 0.75rem;
+            width: auto;
+        }
+
+        .checklist-item label {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .results {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: #1f2937;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .about-content p {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: #374151;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                margin: 0;
+            }
+
+            .search-input {
+                width: 250px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Nav preview menus */
+        .nav-links { position: relative; }
+        .nav-links > li { position: relative; }
+        .nav-preview {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            padding: 0.75rem;
+            display: none;
+            min-width: 260px;
+            z-index: 50;
+        }
+        .nav-links > li:hover .nav-preview,
+        .nav-links > li:focus-within .nav-preview { display: block; }
+        .nav-preview h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.95rem;
+            color: #111827;
+        }
+        .nav-preview ul { list-style: none; margin: 0; padding: 0; }
+        .nav-preview li { padding: 0.35rem 0.25rem; }
+        .nav-preview a { color: #374151; text-decoration: none; font-size: 0.9rem; display: block; }
+        .nav-preview a:hover { color: #10b981; }
+
+        @media (max-width: 768px) {
+            .nav-preview { position: static; border: none; box-shadow: none; padding: 0.5rem 0; display: none; }
+            .nav-links > li:hover .nav-preview, .nav-links > li:focus-within .nav-preview { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">MEDITECH</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="#" onclick="showSection('solutions')" data-i18n="solutions">Solutions</a>
+                        <div class="nav-preview" aria-hidden="true">
+                            <h4 data-i18n="solutions">Solutions</h4>
+                            <ul>
+                                <li><a href="#" onclick="showSection('solutions')" data-i18n="diagnostic_workflow">Complete Diagnostic Workflow</a></li>
+                                <li><a href="#" onclick="showSection('solutions')" data-i18n="full_diagnostic">Full Diagnostic System</a></li>
+                                <li><a href="#" onclick="showSection('solutions')" data-i18n="diagnosis_results">Diagnosis & Results</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('care-settings')" data-i18n="care_settings">Care Settings</a>
+                        <div class="nav-preview" aria-hidden="true">
+                            <h4 data-i18n="care_settings">Care Settings</h4>
+                            <ul>
+                                <li><a href="#" onclick="showSection('care-settings')" data-i18n="patient_info">Patient Information</a></li>
+                                <li><a href="#" onclick="showSection('care-settings')" data-i18n="symptoms_vitals">Symptoms & Vitals</a></li>
+                                <li><a href="#" onclick="showSection('care-settings')" data-i18n="dosage_calculator">Dosage Calculator</a></li>
+                                <li><a href="#" onclick="showSection('care-settings')" data-i18n="diagnosis_history">Diagnosis History</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('resources')" data-i18n="resources">Resources</a>
+                        <div class="nav-preview" aria-hidden="true">
+                            <h4 data-i18n="resources">Resources</h4>
+                            <ul>
+                                <li><a href="#" onclick="showSection('resources')" data-i18n="treatment_protocols">Treatment Protocols</a></li>
+                                <li><a href="#" onclick="showSection('resources')" data-i18n="emergency_guidelines">Emergency Guidelines</a></li>
+                                <li><a href="#" onclick="showSection('resources')" data-i18n="clinical_guidelines">Clinical Guidelines</a></li>
+                                <li><a href="#" onclick="showSection('resources')" data-i18n="knowledge_base">Knowledge Base</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="#" onclick="showSection('about')" data-i18n="about">About</a>
+                        <div class="nav-preview" aria-hidden="true">
+                            <h4 data-i18n="about">About</h4>
+                            <ul>
+                                <li><a href="#" onclick="showSection('about')" data-i18n="our_mission">Our Mission</a></li>
+                                <li><a href="#" onclick="showSection('about')" data-i18n="key_features">Key Features</a></li>
+                                <li><a href="#" onclick="showSection('about')" data-i18n="technology_stack">Technology Stack</a></li>
+                                <li><a href="#" onclick="showSection('about')" data-i18n="share_feedback">Share Feedback</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search" id="searchInput">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <select id="language-select" aria-label="Language" class="language-select">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="ta">தமிழ்</option>
+                <option value="te">తెలుగు</option>
+                <option value="bn">বাংলা</option>
+            </select>
+            
+            <button id="chatbot-toggle" class="chatbot-toggle" onclick="toggleChatbot()" title="AI Assistant">
+                <span class="chatbot-icon">🤖</span>
+            </button>
+            
+            <a href="login.html" class="customers-btn" id="login-btn" data-i18n="login">Login</a>
+            <div id="user-display" class="user-display" style="display: none;">
+                <img id="user-avatar" src="" alt="Profile" style="width: 24px; height: 24px; border-radius: 50%; margin-right: 8px; vertical-align: middle;">
+                <span id="user-name"></span>
+                <button id="logout-btn" onclick="performLogout()" style="margin-left: 10px; background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.25rem; cursor: pointer;" data-i18n="logout">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Solutions Section -->
+        <section id="solutions" class="section active">
+            <h2 data-i18n="solutions">AI-Powered Diagnostic Solutions</h2>
+            <p data-i18n="solutions_desc">Get comprehensive diagnostic instructions and daily checklists for any disease</p>
+            
+            <div class="diagnosis-form">
+                <h3 data-i18n="disease_input">Enter Disease for Complete Diagnostic Guide</h3>
+                <div class="form-group">
+                    <label for="diseaseInput" data-i18n="disease_name">Disease Name</label>
+                    <input type="text" id="diseaseInput" data-i18n-placeholder="disease_placeholder" placeholder="e.g., Diabetes, Hypertension, Malaria, etc.">
+                </div>
+                <button class="btn" onclick="generateDiagnosticGuide()" data-i18n="generate_guide">Generate Diagnostic Guide</button>
+            </div>
+
+            <div id="diagnosticResults" class="results">
+                <h3>Complete Diagnostic Guide</h3>
+                <div id="diagnosticContent"></div>
+            </div>
+        </section>
+
+        <!-- Care Settings Section -->
+        <section id="care-settings" class="section">
+            <h2 data-i18n="care_settings">Patient Care Management</h2>
+            <p data-i18n="care_settings_desc">Comprehensive patient information and symptom tracking system</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3 data-i18n="diagnostic_workflow">Complete Diagnostic Workflow</h3>
+                    <p data-i18n="diagnostic_workflow_desc">Step-by-step patient assessment from intake to treatment</p>
+                    <a href="diagnostic-workflow.html" class="btn" data-i18n="start_new_case">Start New Case</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="patient_info">Patient Information</h3>
+                    <p data-i18n="patient_info_desc">Manage patient demographics, medical history, and vital information</p>
+                    <a href="index.html#section-patient" class="btn" data-i18n="manage_patients">Manage Patients</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="full_diagnostic">Full Diagnostic System</h3>
+                    <p data-i18n="full_diagnostic_desc">Access the complete AI-powered diagnostic and treatment system</p>
+                    <a href="index.html" class="btn" data-i18n="open_diagnostic">Open Diagnostic System</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="symptoms_vitals">Symptoms & Vitals</h3>
+                    <p data-i18n="symptoms_vitals_desc">Track patient symptoms, vital signs, and health indicators</p>
+                    <a href="index.html#section-symptoms" class="btn" data-i18n="track_symptoms">Track Symptoms</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="diagnosis_results">Diagnosis & Results</h3>
+                    <p data-i18n="diagnosis_results_desc">View diagnostic results, treatment recommendations, and insights</p>
+                    <a href="index.html#section-results" class="btn" data-i18n="view_results">View Results</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="dosage_interactions">Dosage & Interactions</h3>
+                    <p data-i18n="dosage_interactions_desc">Calculate medication dosages and check drug interactions</p>
+                    <a href="index.html#section-dosage" class="btn" data-i18n="dosage_calculator">Dosage Calculator</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="knowledge_base">Knowledge Base</h3>
+                    <p data-i18n="knowledge_base_desc">Access medical knowledge and treatment protocols</p>
+                    <a href="index.html#section-kb" class="btn" data-i18n="kb_access">Knowledge Base</a>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="diagnosis_history">Diagnosis History</h3>
+                    <p data-i18n="diagnosis_history_desc">View and manage patient diagnosis history</p>
+                    <a href="index.html#section-history" class="btn" data-i18n="view_history">View History</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <h2 data-i18n="resources">Medical Resources</h2>
+            <p data-i18n="resources_desc">Comprehensive medical knowledge and treatment guidelines</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3 data-i18n="treatment_protocols">Treatment Protocols</h3>
+                    <p data-i18n="treatment_protocols_desc">Upload medical files to get personalized treatment protocols</p>
+                    <button class="btn" onclick="showProtocolUpload()" data-i18n="upload_protocols">Upload & Get Protocols</button>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="emergency_guidelines">Emergency Guidelines</h3>
+                    <p data-i18n="emergency_guidelines_desc">Step-by-step emergency response procedures and critical care protocols</p>
+                    <button class="btn" onclick="showEmergencyGuidelines()" data-i18n="emergency_guide">Emergency Guide</button>
+                </div>
+                
+                <div class="card">
+                    <h3 data-i18n="clinical_guidelines">Clinical Guidelines</h3>
+                    <p data-i18n="clinical_guidelines_desc">Latest clinical practice guidelines and recommendations</p>
+                    <button class="btn" onclick="showClinicalGuidelines()" data-i18n="clinical_access">Clinical Guidelines</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 data-i18n="about">About MedTech</h2>
+            <div class="about-content">
+                <p data-i18n="about_desc">MedTech is a revolutionary AI-powered healthcare platform designed to transform medical diagnosis and patient care through cutting-edge technology and evidence-based medicine.</p>
+                
+                <h3 data-i18n="our_mission">Our Mission</h3>
+                <p data-i18n="mission_desc">To democratize healthcare by providing accessible, accurate, and comprehensive diagnostic tools that empower healthcare professionals and improve patient outcomes worldwide.</p>
+                
+                <h3 data-i18n="key_features">Key Features</h3>
+                <ul class="feature-list">
+                    <li data-i18n="feature_ai">AI-powered symptom analysis and differential diagnosis</li>
+                    <li data-i18n="feature_protocols">Comprehensive treatment protocols aligned with Indian healthcare guidelines</li>
+                    <li data-i18n="feature_drugs">Real-time drug interaction checking and dosage calculations</li>
+                    <li data-i18n="feature_multilingual">Multilingual support for Hindi, Tamil, Telugu, and Bengali</li>
+                    <li data-i18n="feature_offline">Offline functionality for remote and rural healthcare settings</li>
+                    <li data-i18n="feature_data">Patient data management with secure login systems</li>
+                    <li data-i18n="feature_knowledge">Evidence-based medical knowledge base</li>
+                    <li data-i18n="feature_emergency">Emergency care protocols and red-flag detection</li>
+                </ul>
+                
+                <h3 data-i18n="technology_stack">Technology Stack</h3>
+                <p data-i18n="tech_desc">Built with modern web technologies including advanced JavaScript, machine learning algorithms, and responsive design principles. Our platform integrates with Google OAuth for secure authentication and uses progressive web app (PWA) technology for offline functionality.</p>
+                
+                <h3 data-i18n="healthcare_impact">Healthcare Impact</h3>
+                <p data-i18n="impact_desc">MedTech is specifically designed to address healthcare challenges in rural and underserved areas, providing healthcare professionals with the tools they need to deliver quality care regardless of location or resource constraints.</p>
+                
+                <h3 data-i18n="compliance_security">Compliance & Security</h3>
+                <p data-i18n="compliance_desc">Our platform adheres to international healthcare standards and implements robust security measures to protect patient data while ensuring HIPAA and GDPR compliance.</p>
+                
+                <h3 data-i18n="future_vision">Future Vision</h3>
+                <p data-i18n="vision_desc">We envision a world where every healthcare professional has access to advanced diagnostic tools and comprehensive medical knowledge, leading to improved patient outcomes and more efficient healthcare delivery.</p>
+                
+                <div class="feedback-section">
+                    <h3 data-i18n="share_feedback">Share Your Feedback</h3>
+                    <p data-i18n="feedback_desc">Help us improve MedTech by sharing your thoughts, suggestions, and experiences with our platform.</p>
+                    <div class="feedback-box" onclick="openFeedbackForm()">
+                        <div class="feedback-icon">💬</div>
+                        <h4 data-i18n="give_feedback">Give Feedback</h4>
+                        <p data-i18n="feedback_click">Click here to share your feedback and help us improve MedTech</p>
+                        <div class="feedback-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Chatbot Assistant -->
+    <div id="chatbot-container" class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <span class="chatbot-avatar">🤖</span>
+                <span data-i18n="ai_assistant">AI Assistant</span>
+            </div>
+            <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chatbot-message bot-message">
+                <div class="message-content">
+                    <span data-i18n="welcome_message">Hello! I'm your AI healthcare assistant. How can I help you today?</span>
+                </div>
+                <div class="message-time" id="welcome-time"></div>
+            </div>
+        </div>
+        
+        <div class="chatbot-input-container">
+            <div class="quick-actions">
+                <button class="quick-action-btn" onclick="sendQuickMessage('symptoms')" data-i18n="quick_symptoms">Check Symptoms</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('diagnosis')" data-i18n="quick_diagnosis">Get Diagnosis</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('treatment')" data-i18n="quick_treatment">Treatment Info</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('mental-health')" data-i18n="quick_mental_health">Mental Health</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('emergency')" data-i18n="quick_emergency">Emergency Help</button>
+            </div>
+            <div class="chatbot-input-wrapper">
+                <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Type your message..." data-i18n-placeholder="chat_placeholder">
+                <button id="chatbot-send" class="chatbot-send" onclick="sendMessage()">
+                    <span>📤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="diagnostic-guide.js"></script>
+    <script src="mental-health-data.js"></script>
+    <script src="chatbot-knowledge-base.js"></script>
+    <script>
+        // Check login status on page load
+        function checkLoginStatus() {
+            const user = sessionStorage.getItem('rha_user');
+            const loginBtn = document.getElementById('login-btn');
+            const userDisplay = document.getElementById('user-display');
+            const userName = document.getElementById('user-name');
+            const userAvatar = document.getElementById('user-avatar');
+
+            if (user) {
+                // User is logged in
+                loginBtn.style.display = 'none';
+                userDisplay.style.display = 'flex';
+                userDisplay.style.alignItems = 'center';
+
+                // Display user info based on login method
+                const loginMethod = sessionStorage.getItem('rha_login_method');
+                const userInfo = sessionStorage.getItem('rha_user_info');
+
+                if (loginMethod === 'google' && userInfo) {
+                    try {
+                        const googleUser = JSON.parse(userInfo);
+                        userName.textContent = googleUser.name;
+                        userAvatar.src = googleUser.picture;
+                        userAvatar.style.display = 'inline-block';
+                    } catch(e) {
+                        userName.textContent = user;
+                        userAvatar.style.display = 'none';
+                    }
+                } else {
+                    userName.textContent = user;
+                    userAvatar.style.display = 'none';
+                }
+            } else {
+                // User is not logged in
+                loginBtn.style.display = 'inline-block';
+                userDisplay.style.display = 'none';
+            }
+        }
+
+        // Perform logout
+        function performLogout() {
+            sessionStorage.removeItem('rha_user');
+            sessionStorage.removeItem('rha_user_info');
+            sessionStorage.removeItem('rha_login_method');
+            
+            // Refresh the page to update UI
+            window.location.reload();
+        }
+
+        // Check login status when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            initLanguage();
+            initMentalHealthData();
+            
+            // Check for login status changes (when returning from login page)
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'rha_user') {
+                    checkLoginStatus();
+                }
+            });
+        });
+
+        // Initialize mental health data
+        async function initMentalHealthData() {
+            try {
+                await window.mentalHealthData.loadData();
+                console.log('Mental health data initialized successfully');
+            } catch (error) {
+                console.error('Failed to initialize mental health data:', error);
+            }
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = '#374151';
+            });
+            event.target.style.color = '#10b981';
+        }
+
+        function generateDiagnosticGuide() {
+            const disease = document.getElementById('diseaseInput').value.trim();
+            if (!disease) {
+                alert('Please enter a disease name');
+                return;
+            }
+
+            const results = document.getElementById('diagnosticResults');
+            const content = document.getElementById('diagnosticContent');
+            
+            // Show loading
+            content.innerHTML = '<div style="text-align: center; padding: 2rem;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #10b981; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 1rem;">Generating comprehensive diagnostic guide...</p></div>';
+            results.classList.add('show');
+
+            // Generate comprehensive guide
+            setTimeout(() => {
+                const guide = generateComprehensiveGuide(disease);
+                content.innerHTML = guide;
+            }, 1500);
+        }
+
+        function showProtocolUpload() {
+            const uploadContent = `
+                <div class="protocol-upload">
+                    <h3>📁 Upload Medical Files for Treatment Protocols</h3>
+                    <div class="upload-section">
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="upload-icon">📄</div>
+                            <h4>Drop files here or click to upload</h4>
+                            <p>Supported formats: PDF, DOC, DOCX, TXT, Images (JPG, PNG)</p>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" style="display: none;">
+                            <button class="btn" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                        </div>
+                        
+                        <div class="uploaded-files" id="uploadedFiles" style="display: none;">
+                            <h4>Uploaded Files:</h4>
+                            <div id="fileList"></div>
+                            <button class="btn" onclick="analyzeFiles()">Analyze Files & Generate Protocols</button>
+                        </div>
+                        
+                        <div class="protocol-results" id="protocolResults" style="display: none;">
+                            <h4>Generated Treatment Protocols:</h4>
+                            <div id="protocolContent"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const results = document.getElementById('diagnosticResults');
+            const content = document.getElementById('diagnosticContent');
+            content.innerHTML = uploadContent;
+            results.classList.add('show');
+            showSection('solutions');
+            
+            // Setup file upload functionality
+            setupFileUpload();
+        }
+
+        function showEmergencyGuidelines() {
+            const emergencyContent = `
+                <div class="emergency-guidelines">
+                    <h3>🚨 Emergency Medical Response Guide</h3>
+                    <div class="emergency-quick-actions">
+                        <button class="emergency-btn cardiac" onclick="showEmergencyProtocol('cardiac')">🫀 Cardiac Emergency</button>
+                        <button class="emergency-btn respiratory" onclick="showEmergencyProtocol('respiratory')">🫁 Respiratory Emergency</button>
+                        <button class="emergency-btn trauma" onclick="showEmergencyProtocol('trauma')">🩸 Trauma Emergency</button>
+                        <button class="emergency-btn neurological" onclick="showEmergencyProtocol('neurological')">🧠 Neurological Emergency</button>
+                        <button class="emergency-btn allergic" onclick="showEmergencyProtocol('allergic')">🤧 Allergic Reaction</button>
+                        <button class="emergency-btn poisoning" onclick="showEmergencyProtocol('poisoning')">☠️ Poisoning</button>
+                    </div>
+                    
+                    <div class="emergency-protocol" id="emergencyProtocol" style="display: none;">
+                        <div id="protocolContent"></div>
+                    </div>
+                    
+                    <div class="emergency-checklist">
+                        <h4>📋 Universal Emergency Checklist</h4>
+                        <div class="checklist-grid">
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check1">
+                                <label for="check1">Assess scene safety</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check2">
+                                <label for="check2">Check responsiveness</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check3">
+                                <label for="check3">Call emergency services (911/108)</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check4">
+                                <label for="check4">Open airway</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check5">
+                                <label for="check5">Check breathing</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check6">
+                                <label for="check6">Check circulation</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check7">
+                                <label for="check7">Begin CPR if needed</label>
+                            </div>
+                            <div class="checklist-item">
+                                <input type="checkbox" id="check8">
+                                <label for="check8">Use AED if available</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const results = document.getElementById('diagnosticResults');
+            const content = document.getElementById('diagnosticContent');
+            content.innerHTML = emergencyContent;
+            results.classList.add('show');
+            showSection('solutions');
+        }
+
+        function showClinicalGuidelines() {
+            const guidelinesContent = `
+                <div class="clinical-guidelines">
+                    <h3>📋 Clinical Practice Guidelines</h3>
+                    <div class="guideline-section">
+                        <h4>Evidence-Based Medicine</h4>
+                        <p>All guidelines are based on current evidence and best practices in medical literature.</p>
+                    </div>
+                    <div class="guideline-section">
+                        <h4>Diagnostic Criteria</h4>
+                        <p>Standardized diagnostic criteria for common conditions and diseases.</p>
+                    </div>
+                    <div class="guideline-section">
+                        <h4>Treatment Protocols</h4>
+                        <p>Step-by-step treatment protocols for various medical conditions.</p>
+                    </div>
+                    <div class="guideline-section">
+                        <h4>Follow-up Care</h4>
+                        <p>Recommended follow-up schedules and monitoring protocols.</p>
+                    </div>
+                </div>
+            `;
+            
+            const results = document.getElementById('diagnosticResults');
+            const content = document.getElementById('diagnosticContent');
+            content.innerHTML = guidelinesContent;
+            results.classList.add('show');
+            showSection('solutions');
+        }
+
+        // File upload functionality
+        function setupFileUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const uploadArea = document.getElementById('fileUploadArea');
+            
+            // File input change handler
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop handlers
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '#f0fdf4';
+            });
+            
+            uploadArea.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '';
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.backgroundColor = '';
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+        }
+        
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+        
+        function handleFiles(files) {
+            const uploadedFiles = document.getElementById('uploadedFiles');
+            const fileList = document.getElementById('fileList');
+            
+            let fileListHTML = '';
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                fileListHTML += `
+                    <div class="file-item">
+                        <span class="file-name">${file.name}</span>
+                        <span class="file-size">(${(file.size / 1024).toFixed(1)} KB)</span>
+                        <span class="file-type">${file.type || 'Unknown'}</span>
+                    </div>
+                `;
+            }
+            
+            fileList.innerHTML = fileListHTML;
+            uploadedFiles.style.display = 'block';
+        }
+        
+        function analyzeFiles() {
+            const protocolResults = document.getElementById('protocolResults');
+            const protocolContent = document.getElementById('protocolContent');
+            
+            // Show loading
+            protocolContent.innerHTML = '<div style="text-align: center; padding: 2rem;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #10b981; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 1rem;">Analyzing files and generating protocols...</p></div>';
+            protocolResults.style.display = 'block';
+            
+            // Simulate file analysis
+            setTimeout(() => {
+                const protocols = generateProtocolsFromFiles();
+                protocolContent.innerHTML = protocols;
+            }, 3000);
+        }
+        
+        function generateProtocolsFromFiles() {
+            return `
+                <div class="protocol-results">
+                    <h4>📋 Generated Treatment Protocols</h4>
+                    <div class="protocol-card">
+                        <h5>Primary Protocol</h5>
+                        <p>Based on uploaded files, the following treatment protocol is recommended:</p>
+                        <ul>
+                            <li>Immediate assessment and stabilization</li>
+                            <li>Vital signs monitoring every 15 minutes</li>
+                            <li>Administer prescribed medications as indicated</li>
+                            <li>Continuous monitoring for complications</li>
+                            <li>Regular reassessment every 2 hours</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="protocol-card">
+                        <h5>Secondary Protocol</h5>
+                        <p>Additional considerations based on file analysis:</p>
+                        <ul>
+                            <li>Laboratory tests as indicated in uploaded reports</li>
+                            <li>Imaging studies if clinically indicated</li>
+                            <li>Specialist consultation if needed</li>
+                            <li>Patient education and discharge planning</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="protocol-card">
+                        <h5>Emergency Considerations</h5>
+                        <p>Red flags and emergency protocols:</p>
+                        <ul>
+                            <li>Monitor for signs of deterioration</li>
+                            <li>Have emergency medications readily available</li>
+                            <li>Prepare for potential escalation of care</li>
+                            <li>Maintain emergency contact information</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Emergency protocol functions
+        function showEmergencyProtocol(type) {
+            const protocolDiv = document.getElementById('emergencyProtocol');
+            const contentDiv = document.getElementById('protocolContent');
+            
+            const protocols = {
+                cardiac: {
+                    title: '🫀 Cardiac Emergency Protocol',
+                    steps: [
+                        'Assess patient responsiveness',
+                        'Check for pulse and breathing',
+                        'Call emergency services immediately',
+                        'Begin CPR if no pulse (30 compressions, 2 breaths)',
+                        'Use AED if available',
+                        'Continue CPR until help arrives',
+                        'Monitor vital signs continuously'
+                    ],
+                    medications: ['Epinephrine 1mg IV', 'Atropine 1mg IV', 'Amiodarone 300mg IV'],
+                    monitoring: ['ECG monitoring', 'Blood pressure', 'Pulse oximetry', 'Consciousness level'],
+                    checklist: [
+                        'Check patient responsiveness (shake and shout)',
+                        'Assess pulse (carotid artery)',
+                        'Check breathing (look, listen, feel)',
+                        'Call 911/108 immediately',
+                        'Begin CPR if no pulse (30:2 ratio)',
+                        'Apply AED pads if available',
+                        'Follow AED voice prompts',
+                        'Continue CPR until help arrives',
+                        'Monitor vital signs every 2 minutes',
+                        'Document time of cardiac arrest',
+                        'Prepare for advanced life support',
+                        'Notify family/next of kin'
+                    ]
+                },
+                respiratory: {
+                    title: '🫁 Respiratory Emergency Protocol',
+                    steps: [
+                        'Assess airway patency',
+                        'Check breathing rate and depth',
+                        'Administer oxygen if available',
+                        'Position patient for optimal breathing',
+                        'Call emergency services',
+                        'Prepare for intubation if needed',
+                        'Monitor oxygen saturation'
+                    ],
+                    medications: ['Albuterol nebulizer', 'Epinephrine IM', 'Methylprednisolone IV'],
+                    monitoring: ['Respiratory rate', 'Oxygen saturation', 'Chest movement', 'Breath sounds'],
+                    checklist: [
+                        'Assess airway for obstruction',
+                        'Check breathing rate (normal: 12-20/min)',
+                        'Listen for breath sounds',
+                        'Check oxygen saturation (SpO2)',
+                        'Position patient upright if conscious',
+                        'Administer oxygen via mask/nasal cannula',
+                        'Call emergency services',
+                        'Prepare suction equipment',
+                        'Set up nebulizer if available',
+                        'Monitor for signs of respiratory distress',
+                        'Prepare for intubation if needed',
+                        'Document respiratory status'
+                    ]
+                },
+                trauma: {
+                    title: '🩸 Trauma Emergency Protocol',
+                    steps: [
+                        'Assess scene safety',
+                        'Check ABC (Airway, Breathing, Circulation)',
+                        'Control bleeding with direct pressure',
+                        'Immobilize spine if suspected injury',
+                        'Call emergency services',
+                        'Monitor vital signs',
+                        'Prepare for transport'
+                    ],
+                    medications: ['Normal saline IV', 'Blood products if available', 'Pain management'],
+                    monitoring: ['Vital signs', 'Bleeding control', 'Neurological status', 'Pain level'],
+                    checklist: [
+                        'Ensure scene safety before approaching',
+                        'Assess airway and breathing',
+                        'Check circulation and control bleeding',
+                        'Immobilize cervical spine if head/neck injury',
+                        'Apply direct pressure to bleeding wounds',
+                        'Elevate injured extremities if appropriate',
+                        'Call emergency services immediately',
+                        'Assess level of consciousness (GCS)',
+                        'Check for other injuries (head-to-toe)',
+                        'Monitor vital signs continuously',
+                        'Prepare IV access for fluid resuscitation',
+                        'Document mechanism of injury'
+                    ]
+                },
+                neurological: {
+                    title: '🧠 Neurological Emergency Protocol',
+                    steps: [
+                        'Assess consciousness level (GCS)',
+                        'Check pupil response',
+                        'Assess motor function',
+                        'Call emergency services',
+                        'Maintain airway',
+                        'Monitor for seizures',
+                        'Prepare for imaging'
+                    ],
+                    medications: ['Mannitol IV', 'Dexamethasone IV', 'Anticonvulsants if needed'],
+                    monitoring: ['Glasgow Coma Scale', 'Pupil response', 'Motor function', 'Vital signs'],
+                    checklist: [
+                        'Assess Glasgow Coma Scale (GCS)',
+                        'Check pupil size and reaction to light',
+                        'Assess motor function in all limbs',
+                        'Check for signs of increased ICP',
+                        'Maintain airway and breathing',
+                        'Call emergency services immediately',
+                        'Monitor for seizure activity',
+                        'Check blood glucose level',
+                        'Assess vital signs (BP, HR, RR)',
+                        'Prepare for CT scan/MRI',
+                        'Administer anticonvulsants if seizing',
+                        'Document neurological status'
+                    ]
+                },
+                allergic: {
+                    title: '🤧 Allergic Reaction Emergency Protocol',
+                    steps: [
+                        'Assess severity of reaction',
+                        'Administer epinephrine if severe',
+                        'Position patient appropriately',
+                        'Call emergency services',
+                        'Monitor airway closely',
+                        'Administer antihistamines',
+                        'Prepare for intubation if needed'
+                    ],
+                    medications: ['Epinephrine IM', 'Diphenhydramine IV', 'Methylprednisolone IV'],
+                    monitoring: ['Airway patency', 'Breathing', 'Circulation', 'Skin changes'],
+                    checklist: [
+                        'Assess severity of allergic reaction',
+                        'Check for airway swelling/obstruction',
+                        'Look for skin rash/hives',
+                        'Administer epinephrine IM if severe',
+                        'Position patient for optimal breathing',
+                        'Call emergency services immediately',
+                        'Administer antihistamines (Benadryl)',
+                        'Give corticosteroids if available',
+                        'Monitor airway closely',
+                        'Check blood pressure and pulse',
+                        'Prepare for intubation if needed',
+                        'Document reaction and treatment'
+                    ]
+                },
+                poisoning: {
+                    title: '☠️ Poisoning Emergency Protocol',
+                    steps: [
+                        'Assess patient condition',
+                        'Identify potential poison',
+                        'Call poison control center',
+                        'Call emergency services',
+                        'Administer antidote if available',
+                        'Supportive care',
+                        'Monitor vital signs'
+                    ],
+                    medications: ['Activated charcoal', 'Naloxone if opioid', 'Specific antidotes'],
+                    monitoring: ['Vital signs', 'Consciousness level', 'Breathing', 'Heart rhythm'],
+                    checklist: [
+                        'Assess patient consciousness level',
+                        'Identify potential poison/substance',
+                        'Call poison control center (1-800-222-1222)',
+                        'Call emergency services',
+                        'Check vital signs (BP, HR, RR, temp)',
+                        'Administer activated charcoal if appropriate',
+                        'Give naloxone if opioid overdose suspected',
+                        'Support airway and breathing',
+                        'Monitor for seizures',
+                        'Collect sample of poison if available',
+                        'Prepare for gastric lavage if needed',
+                        'Document poisoning details and treatment'
+                    ]
+                }
+            };
+            
+            const protocol = protocols[type];
+            if (protocol) {
+                let html = `
+                    <h4>${protocol.title}</h4>
+                    <div class="protocol-steps">
+                        <h5>Step-by-Step Protocol:</h5>
+                        <ol>
+                            ${protocol.steps.map(step => `<li>${step}</li>`).join('')}
+                        </ol>
+                    </div>
+                    <div class="protocol-medications">
+                        <h5>Emergency Medications:</h5>
+                        <ul>
+                            ${protocol.medications.map(med => `<li>${med}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="protocol-monitoring">
+                        <h5>Monitoring Requirements:</h5>
+                        <ul>
+                            ${protocol.monitoring.map(monitor => `<li>${monitor}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="emergency-specific-checklist">
+                        <h5>📋 Emergency-Specific Checklist:</h5>
+                        <div class="checklist-grid">
+                            ${protocol.checklist.map((item, index) => `
+                                <div class="checklist-item">
+                                    <input type="checkbox" id="emergency-${type}-${index}">
+                                    <label for="emergency-${type}-${index}">${item}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="checklist-actions">
+                            <button class="btn btn-secondary" onclick="clearEmergencyChecklist('${type}')">Clear All</button>
+                            <button class="btn" onclick="completeEmergencyChecklist('${type}')">Mark All Complete</button>
+                        </div>
+                    </div>
+                `;
+                contentDiv.innerHTML = html;
+                protocolDiv.style.display = 'block';
+            }
+        }
+        
+        // Emergency checklist functions
+        function clearEmergencyChecklist(type) {
+            const checkboxes = document.querySelectorAll(`input[id^="emergency-${type}-"]`);
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+        
+        function completeEmergencyChecklist(type) {
+            const checkboxes = document.querySelectorAll(`input[id^="emergency-${type}-"]`);
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 2) {
+                // Search through available diseases
+                const availableDiseases = Object.keys(diagnosticGuides);
+                const matches = availableDiseases.filter(disease => 
+                    disease.toLowerCase().includes(query)
+                );
+                
+                if (matches.length > 0) {
+                    console.log('Found diseases:', matches);
+                    // Could implement auto-complete or suggestions here
+                }
+            }
+        });
+
+        // Feedback form function
+        function openFeedbackForm() {
+            // Open the Typeform feedback link in a new tab
+            window.open('https://form.typeform.com/to/De3c26yr', '_blank');
+        }
+
+        // Language system
+        let currentLanguage = localStorage.getItem('medtech_lang') || 'en';
+        
+        // Translation function
+        function t(key) {
+            const translations = getTranslations();
+            return translations[currentLanguage][key] || translations['en'][key] || key;
+        }
+        
+        // Get translations object
+        function getTranslations() {
+            return {
+                en: {
+                    solutions: 'AI-Diagnosis',
+                    solutions_desc: 'Get comprehensive diagnostic instructions and daily checklists for any disease',
+                    disease_input: 'Enter Disease for Complete Diagnostic Guide',
+                    disease_placeholder: 'e.g., Diabetes, Hypertension, Malaria, etc.',
+                    generate_guide: 'Generate Diagnostic Guide',
+                    care_settings: 'Patient Care Management',
+                    care_settings_desc: 'Comprehensive patient information and symptom tracking system',
+                    diagnostic_workflow: 'Complete Diagnostic Workflow',
+                    diagnostic_workflow_desc: 'Step-by-step patient assessment from intake to treatment',
+                    start_new_case: 'Start New Case',
+                    patient_info: 'Patient Information',
+                    patient_info_desc: 'Manage patient demographics, medical history, and vital information',
+                    manage_patients: 'Manage Patients',
+                    full_diagnostic: 'Full Diagnostic System',
+                    full_diagnostic_desc: 'Access the complete AI-powered diagnostic and treatment system',
+                    open_diagnostic: 'Open Diagnostic System',
+                    symptoms_vitals: 'Symptoms & Vitals',
+                    symptoms_vitals_desc: 'Track patient symptoms, vital signs, and health indicators',
+                    track_symptoms: 'Track Symptoms',
+                    diagnosis_results: 'Diagnosis & Results',
+                    diagnosis_results_desc: 'View diagnostic results, treatment recommendations, and insights',
+                    view_results: 'View Results',
+                    dosage_interactions: 'Dosage & Interactions',
+                    dosage_interactions_desc: 'Calculate medication dosages and check drug interactions',
+                    dosage_calculator: 'Dosage Calculator',
+                    knowledge_base: 'Knowledge Base',
+                    knowledge_base_desc: 'Access medical knowledge and treatment protocols',
+                    kb_access: 'Knowledge Base',
+                    diagnosis_history: 'Diagnosis History',
+                    diagnosis_history_desc: 'View and manage patient diagnosis history',
+                    view_history: 'View History',
+                    resources: 'Medical Resources',
+                    resources_desc: 'Comprehensive medical knowledge and treatment guidelines',
+                    treatment_protocols: 'Treatment Protocols',
+                    treatment_protocols_desc: 'Upload medical files to get personalized treatment protocols',
+                    upload_protocols: 'Upload & Get Protocols',
+                    emergency_guidelines: 'Emergency Guidelines',
+                    emergency_guidelines_desc: 'Step-by-step emergency response procedures and critical care protocols',
+                    emergency_guide: 'Emergency Guide',
+                    clinical_guidelines: 'Clinical Guidelines',
+                    clinical_guidelines_desc: 'Latest clinical practice guidelines and recommendations',
+                    clinical_access: 'Clinical Guidelines',
+                    about: 'About MedTech',
+                    about_desc: 'Learn more about our AI-powered healthcare platform',
+                    share_feedback: 'Share Your Feedback',
+                    feedback_desc: 'Help us improve MedTech by sharing your thoughts, suggestions, and experiences with our platform.',
+                    give_feedback: 'Give Feedback',
+                    feedback_click: 'Click here to share your feedback and help us improve MedTech',
+                    login: 'Login',
+                    logout: 'Logout',
+                    search_placeholder: 'Search',
+                    disease_name: 'Disease Name',
+                    our_mission: 'Our Mission',
+                    mission_desc: 'To democratize healthcare by providing accessible, accurate, and comprehensive diagnostic tools that empower healthcare professionals and improve patient outcomes worldwide.',
+                    key_features: 'Key Features',
+                    feature_ai: 'AI-powered symptom analysis and differential diagnosis',
+                    feature_protocols: 'Comprehensive treatment protocols aligned with Indian healthcare guidelines',
+                    feature_drugs: 'Real-time drug interaction checking and dosage calculations',
+                    feature_multilingual: 'Multilingual support for Hindi, Tamil, Telugu, and Bengali',
+                    feature_offline: 'Offline functionality for remote and rural healthcare settings',
+                    feature_data: 'Patient data management with secure login systems',
+                    feature_knowledge: 'Evidence-based medical knowledge base',
+                    feature_emergency: 'Emergency care protocols and red-flag detection',
+                    technology_stack: 'Technology Stack',
+                    tech_desc: 'Built with modern web technologies including advanced JavaScript, machine learning algorithms, and responsive design principles. Our platform integrates with Google OAuth for secure authentication and uses progressive web app (PWA) technology for offline functionality.',
+                    healthcare_impact: 'Healthcare Impact',
+                    impact_desc: 'MedTech is specifically designed to address healthcare challenges in rural and underserved areas, providing healthcare professionals with the tools they need to deliver quality care regardless of location or resource constraints.',
+                    compliance_security: 'Compliance & Security',
+                    compliance_desc: 'Our platform adheres to international healthcare standards and implements robust security measures to protect patient data while ensuring HIPAA and GDPR compliance.',
+                    future_vision: 'Future Vision',
+                    vision_desc: 'We envision a world where every healthcare professional has access to advanced diagnostic tools and comprehensive medical knowledge, leading to improved patient outcomes and more efficient healthcare delivery.',
+                    ai_assistant: 'AI Assistant',
+                    welcome_message: 'Hello! I\'m your AI healthcare assistant. How can I help you today?',
+                    quick_symptoms: 'Check Symptoms',
+                    quick_diagnosis: 'Get Diagnosis',
+                    quick_treatment: 'Treatment Info',
+                    quick_mental_health: 'Mental Health',
+                    quick_emergency: 'Emergency Help',
+                    chat_placeholder: 'Type your message...',
+                    chatbot_thinking: 'AI is thinking...',
+                    chatbot_error: 'Sorry, I encountered an error. Please try again.',
+                    chatbot_help: 'I can help you with:\n• Symptom analysis\n• Disease information\n• Treatment guidance\n• Mental health support\n• Emergency protocols\n• Medical terminology\n\nWhat would you like to know?'
+                },
+                hi: {
+                    solutions: 'AI-निदान',
+                    solutions_desc: 'किसी भी बीमारी के लिए व्यापक नैदानिक निर्देश और दैनिक चेकलिस्ट प्राप्त करें',
+                    disease_input: 'पूर्ण नैदानिक गाइड के लिए बीमारी दर्ज करें',
+                    disease_placeholder: 'जैसे, मधुमेह, उच्च रक्तचाप, मलेरिया, आदि।',
+                    generate_guide: 'नैदानिक गाइड जेनरेट करें',
+                    care_settings: 'रोगी देखभाल प्रबंधन',
+                    care_settings_desc: 'व्यापक रोगी जानकारी और लक्षण ट्रैकिंग सिस्टम',
+                    diagnostic_workflow: 'पूर्ण नैदानिक वर्कफ्लो',
+                    diagnostic_workflow_desc: 'इनटेक से उपचार तक चरण-दर-चरण रोगी मूल्यांकन',
+                    start_new_case: 'नया केस शुरू करें',
+                    patient_info: 'रोगी की जानकारी',
+                    patient_info_desc: 'रोगी जनसांख्यिकी, चिकित्सा इतिहास और महत्वपूर्ण जानकारी का प्रबंधन करें',
+                    manage_patients: 'रोगियों का प्रबंधन',
+                    full_diagnostic: 'पूर्ण नैदानिक सिस्टम',
+                    full_diagnostic_desc: 'पूर्ण AI-संचालित नैदानिक और उपचार सिस्टम तक पहुंचें',
+                    open_diagnostic: 'नैदानिक सिस्टम खोलें',
+                    symptoms_vitals: 'लक्षण और महत्वपूर्ण संकेत',
+                    symptoms_vitals_desc: 'रोगी के लक्षण, महत्वपूर्ण संकेत और स्वास्थ्य संकेतकों को ट्रैक करें',
+                    track_symptoms: 'लक्षण ट्रैक करें',
+                    diagnosis_results: 'निदान और परिणाम',
+                    diagnosis_results_desc: 'नैदानिक परिणाम, उपचार सिफारिशें और अंतर्दृष्टि देखें',
+                    view_results: 'परिणाम देखें',
+                    dosage_interactions: 'खुराक और इंटरैक्शन',
+                    dosage_interactions_desc: 'दवा की खुराक की गणना करें और दवा इंटरैक्शन की जांच करें',
+                    dosage_calculator: 'खुराक कैलकुलेटर',
+                    knowledge_base: 'ज्ञान आधार',
+                    knowledge_base_desc: 'चिकित्सा ज्ञान और उपचार प्रोटोकॉल तक पहुंचें',
+                    kb_access: 'ज्ञान आधार',
+                    diagnosis_history: 'निदान इतिहास',
+                    diagnosis_history_desc: 'रोगी निदान इतिहास देखें और प्रबंधन करें',
+                    view_history: 'इतिहास देखें',
+                    resources: 'चिकित्सा संसाधन',
+                    resources_desc: 'व्यापक चिकित्सा ज्ञान और उपचार दिशानिर्देश',
+                    treatment_protocols: 'उपचार प्रोटोकॉल',
+                    treatment_protocols_desc: 'व्यक्तिगत उपचार प्रोटोकॉल प्राप्त करने के लिए चिकित्सा फाइलें अपलोड करें',
+                    upload_protocols: 'अपलोड करें और प्रोटोकॉल प्राप्त करें',
+                    emergency_guidelines: 'आपातकालीन दिशानिर्देश',
+                    emergency_guidelines_desc: 'चरण-दर-चरण आपातकालीन प्रतिक्रिया प्रक्रियाएं और महत्वपूर्ण देखभाल प्रोटोकॉल',
+                    emergency_guide: 'आपातकालीन गाइड',
+                    clinical_guidelines: 'नैदानिक दिशानिर्देश',
+                    clinical_guidelines_desc: 'नवीनतम नैदानिक अभ्यास दिशानिर्देश और सिफारिशें',
+                    clinical_access: 'नैदानिक दिशानिर्देश',
+                    about: 'MedTech के बारे में',
+                    about_desc: 'हमारे AI-संचालित स्वास्थ्य सेवा प्लेटफॉर्म के बारे में अधिक जानें',
+                    share_feedback: 'अपनी प्रतिक्रिया साझा करें',
+                    feedback_desc: 'MedTech में सुधार करने में हमारी मदद करने के लिए अपने विचार, सुझाव और हमारे प्लेटफॉर्म के साथ अपने अनुभव साझा करें।',
+                    give_feedback: 'प्रतिक्रिया दें',
+                    feedback_click: 'MedTech में सुधार करने में हमारी मदद करने के लिए अपनी प्रतिक्रिया साझा करने के लिए यहां क्लिक करें',
+                    login: 'लॉग इन',
+                    logout: 'लॉग आउट',
+                    search_placeholder: 'खोजें',
+                    disease_name: 'रोग का नाम',
+                    our_mission: 'हमारा मिशन',
+                    mission_desc: 'स्वास्थ्य सेवा को लोकतांत्रिक बनाना जो सुलभ, सटीक और व्यापक नैदानिक उपकरण प्रदान करके स्वास्थ्य सेवा पेशेवरों को सशक्त बनाता है और दुनिया भर में रोगी परिणामों में सुधार करता है।',
+                    key_features: 'मुख्य विशेषताएं',
+                    feature_ai: 'AI-संचालित लक्षण विश्लेषण और अंतर निदान',
+                    feature_protocols: 'भारतीय स्वास्थ्य सेवा दिशानिर्देशों के अनुरूप व्यापक उपचार प्रोटोकॉल',
+                    feature_drugs: 'रियल-टाइम दवा इंटरैक्शन जांच और खुराक गणना',
+                    feature_multilingual: 'हिंदी, तमिल, तेलुगु और बंगाली के लिए बहुभाषी समर्थन',
+                    feature_offline: 'दूरस्थ और ग्रामीण स्वास्थ्य सेवा सेटिंग्स के लिए ऑफलाइन कार्यक्षमता',
+                    feature_data: 'सुरक्षित लॉगिन सिस्टम के साथ रोगी डेटा प्रबंधन',
+                    feature_knowledge: 'साक्ष्य-आधारित चिकित्सा ज्ञान आधार',
+                    feature_emergency: 'आपातकालीन देखभाल प्रोटोकॉल और लाल झंडा पहचान',
+                    technology_stack: 'प्रौद्योगिकी स्टैक',
+                    tech_desc: 'आधुनिक वेब प्रौद्योगिकियों के साथ निर्मित जिसमें उन्नत JavaScript, मशीन लर्निंग एल्गोरिदम और रेस्पॉन्सिव डिज़ाइन सिद्धांत शामिल हैं। हमारा प्लेटफॉर्म सुरक्षित प्रमाणीकरण के लिए Google OAuth के साथ एकीकृत होता है और ऑफलाइन कार्यक्षमता के लिए प्रोग्रेसिव वेब ऐप (PWA) प्रौद्योगिकी का उपयोग करता है।',
+                    healthcare_impact: 'स्वास्थ्य सेवा प्रभाव',
+                    impact_desc: 'MedTech विशेष रूप से ग्रामीण और अविकसित क्षेत्रों में स्वास्थ्य सेवा चुनौतियों को संबोधित करने के लिए डिज़ाइन किया गया है, जो स्वास्थ्य सेवा पेशेवरों को स्थान या संसाधन बाधाओं की परवाह किए बिना गुणवत्तापूर्ण देखभाल प्रदान करने के लिए आवश्यक उपकरण प्रदान करता है।',
+                    compliance_security: 'अनुपालन और सुरक्षा',
+                    compliance_desc: 'हमारा प्लेटफॉर्म अंतर्राष्ट्रीय स्वास्थ्य सेवा मानकों का पालन करता है और HIPAA और GDPR अनुपालन सुनिश्चित करते हुए रोगी डेटा की सुरक्षा के लिए मजबूत सुरक्षा उपायों को लागू करता है।',
+                    future_vision: 'भविष्य की दृष्टि',
+                    vision_desc: 'हम एक ऐसी दुनिया की कल्पना करते हैं जहां हर स्वास्थ्य सेवा पेशेवर के पास उन्नत नैदानिक उपकरण और व्यापक चिकित्सा ज्ञान तक पहुंच हो, जिससे बेहतर रोगी परिणाम और अधिक कुशल स्वास्थ्य सेवा वितरण हो।',
+                    ai_assistant: 'AI सहायक',
+                    welcome_message: 'नमस्ते! मैं आपका AI स्वास्थ्य सहायक हूं। आज मैं आपकी कैसे मदद कर सकता हूं?',
+                    quick_symptoms: 'लक्षण जांचें',
+                    quick_diagnosis: 'निदान प्राप्त करें',
+                    quick_treatment: 'उपचार जानकारी',
+                    quick_mental_health: 'मानसिक स्वास्थ्य',
+                    quick_emergency: 'आपातकालीन सहायता',
+                    chat_placeholder: 'अपना संदेश टाइप करें...',
+                    chatbot_thinking: 'AI सोच रहा है...',
+                    chatbot_error: 'क्षमा करें, मुझे एक त्रुटि का सामना करना पड़ा। कृपया पुनः प्रयास करें।',
+                    chatbot_help: 'मैं आपकी मदद कर सकता हूं:\n• लक्षण विश्लेषण\n• रोग जानकारी\n• उपचार मार्गदर्शन\n• मानसिक स्वास्थ्य सहायता\n• आपातकालीन प्रोटोकॉल\n• चिकित्सा शब्दावली\n\nआप क्या जानना चाहते हैं?'
+                },
+                ta: {
+                    solutions: 'AI-நோயறிதல்',
+                    solutions_desc: 'எந்தவொரு நோய்க்கும் விரிவான நோயறிதல் வழிகாட்டுதல்கள் மற்றும் தினசரி சரிபார்ப்பு பட்டியல்களைப் பெறுங்கள்',
+                    disease_input: 'முழுமையான நோயறிதல் வழிகாட்டிக்கு நோயை உள்ளிடவும்',
+                    disease_placeholder: 'எ.கா., நீரிழிவு, உயர் இரத்த அழுத்தம், மலேரியா, முதலியன.',
+                    generate_guide: 'நோயறிதல் வழிகாட்டியை உருவாக்கவும்',
+                    care_settings: 'நோயாளி பராமரிப்பு மேலாண்மை',
+                    care_settings_desc: 'விரிவான நோயாளி தகவல் மற்றும் அறிகுறி கண்காணிப்பு அமைப்பு',
+                    diagnostic_workflow: 'முழுமையான நோயறிதல் பணிப்பாய்வு',
+                    diagnostic_workflow_desc: 'உள்வாங்குதல் முதல் சிகிச்சை வரை படிப்படியான நோயாளி மதிப்பீடு',
+                    start_new_case: 'புதிய வழக்கைத் தொடங்கவும்',
+                    patient_info: 'நோயாளி தகவல்',
+                    patient_info_desc: 'நோயாளி மக்கள்தொகை, மருத்துவ வரலாறு மற்றும் முக்கிய தகவல்களை நிர்வகிக்கவும்',
+                    manage_patients: 'நோயாளிகளை நிர்வகிக்கவும்',
+                    full_diagnostic: 'முழுமையான நோயறிதல் அமைப்பு',
+                    full_diagnostic_desc: 'முழுமையான AI-இயங்கும் நோயறிதல் மற்றும் சிகிச்சை அமைப்பை அணுகவும்',
+                    open_diagnostic: 'நோயறிதல் அமைப்பைத் திறக்கவும்',
+                    symptoms_vitals: 'அறிகுறிகள் மற்றும் முக்கிய அறிகுறிகள்',
+                    symptoms_vitals_desc: 'நோயாளியின் அறிகுறிகள், முக்கிய அறிகுறிகள் மற்றும் ஆரோக்கிய குறிகாட்டிகளைக் கண்காணிக்கவும்',
+                    track_symptoms: 'அறிகுறிகளைக் கண்காணிக்கவும்',
+                    diagnosis_results: 'நோயறிதல் மற்றும் முடிவுகள்',
+                    diagnosis_results_desc: 'நோயறிதல் முடிவுகள், சிகிச்சை பரிந்துரைகள் மற்றும் நுண்ணறிவுகளைப் பார்க்கவும்',
+                    view_results: 'முடிவுகளைப் பார்க்கவும்',
+                    dosage_interactions: 'மருந்தளவு மற்றும் தொடர்புகள்',
+                    dosage_interactions_desc: 'மருந்தின் மருந்தளவைக் கணக்கிடுங்கள் மற்றும் மருந்து தொடர்புகளைச் சரிபார்க்கவும்',
+                    dosage_calculator: 'மருந்தளவு கணிப்பான்',
+                    knowledge_base: 'அறிவு தளம்',
+                    knowledge_base_desc: 'மருத்துவ அறிவு மற்றும் சிகிச்சை நெறிமுறைகளை அணுகவும்',
+                    kb_access: 'அறிவு தளம்',
+                    diagnosis_history: 'நோயறிதல் வரலாறு',
+                    diagnosis_history_desc: 'நோயாளி நோயறிதல் வரலாற்றைப் பார்க்கவும் மற்றும் நிர்வகிக்கவும்',
+                    view_history: 'வரலாற்றைப் பார்க்கவும்',
+                    resources: 'மருத்துவ வளங்கள்',
+                    resources_desc: 'விரிவான மருத்துவ அறிவு மற்றும் சிகிச்சை வழிகாட்டுதல்கள்',
+                    treatment_protocols: 'சிகிச்சை நெறிமுறைகள்',
+                    treatment_protocols_desc: 'தனிப்பட்ட சிகிச்சை நெறிமுறைகளைப் பெற மருத்துவ கோப்புகளைப் பதிவேற்றவும்',
+                    upload_protocols: 'பதிவேற்றவும் மற்றும் நெறிமுறைகளைப் பெறவும்',
+                    emergency_guidelines: 'அவசர வழிகாட்டுதல்கள்',
+                    emergency_guidelines_desc: 'படிப்படியான அவசர பதிலளிப்பு நடைமுறைகள் மற்றும் முக்கிய பராமரிப்பு நெறிமுறைகள்',
+                    emergency_guide: 'அவசர வழிகாட்டி',
+                    clinical_guidelines: 'மருத்துவ வழிகாட்டுதல்கள்',
+                    clinical_guidelines_desc: 'சமீபத்திய மருத்துவ நடைமுறை வழிகாட்டுதல்கள் மற்றும் பரிந்துரைகள்',
+                    clinical_access: 'மருத்துவ வழிகாட்டுதல்கள்',
+                    about: 'MedTech பற்றி',
+                    about_desc: 'எங்கள் AI-இயங்கும் சுகாதார பணிப்பாய்வு தளத்தைப் பற்றி மேலும் அறிக',
+                    share_feedback: 'உங்கள் கருத்தைப் பகிரவும்',
+                    feedback_desc: 'எங்கள் எண்ணங்கள், பரிந்துரைகள் மற்றும் எங்கள் தளத்துடனான உங்கள் அனுபவங்களைப் பகிர்வதன் மூலம் MedTech-ஐ மேம்படுத்த எங்களுக்கு உதவுங்கள்.',
+                    give_feedback: 'கருத்தைத் தரவும்',
+                    feedback_click: 'கருத்தைப் பகிர்ந்து MedTech-ஐ மேம்படுத்த எங்களுக்கு உதவ இங்கே கிளிக் செய்யவும்',
+                    login: 'உள்நுழையவும்',
+                    logout: 'வெளியேறவும்',
+                    search_placeholder: 'தேடவும்',
+                    disease_name: 'நோயின் பெயர்',
+                    our_mission: 'எங்கள் பணி',
+                    mission_desc: 'வழக்கமான, துல்லியமான மற்றும் விரிவான நோயறிதல் கருவிகளை வழங்குவதன் மூலம் சுகாதார வல்லுநர்களை அதிகாரமளித்து உலகளவில் நோயாளி முடிவுகளை மேம்படுத்துவதன் மூலம் சுகாதாரத்தை ஜனநாயகமயமாக்குவது.',
+                    key_features: 'முக்கிய அம்சங்கள்',
+                    feature_ai: 'AI-இயங்கும் அறிகுறி பகுப்பாய்வு மற்றும் வேறுபட்ட நோயறிதல்',
+                    feature_protocols: 'இந்திய சுகாதார வழிகாட்டுதல்களுடன் இணைந்த விரிவான சிகிச்சை நெறிமுறைகள்',
+                    feature_drugs: 'நிகழ்நேர மருந்து தொடர்பு சரிபார்ப்பு மற்றும் மருந்தளவு கணக்கீடுகள்',
+                    feature_multilingual: 'இந்தி, தமிழ், தெலுங்கு மற்றும் வங்காளி ஆகியவற்றிற்கான பலமொழி ஆதரவு',
+                    feature_offline: 'தொலைதூர மற்றும் கிராமப்புற சுகாதார அமைப்புகளுக்கான ஆஃப்லைன் செயல்பாடு',
+                    feature_data: 'பாதுகாப்பான உள்நுழைவு அமைப்புகளுடன் நோயாளி தரவு மேலாண்மை',
+                    feature_knowledge: 'ஆதார அடிப்படையிலான மருத்துவ அறிவு தளம்',
+                    feature_emergency: 'அவசர பராமரிப்பு நெறிமுறைகள் மற்றும் சிவப்பு கொடி கண்டறிதல்',
+                    technology_stack: 'தொழில்நுட்ப அடுக்கு',
+                    tech_desc: 'மேம்பட்ட JavaScript, இயந்திர கற்றல் வழிமுறைகள் மற்றும் பதிலளிக்கும் வடிவமைப்பு கொள்கைகள் உட்பட நவீன வலை தொழில்நுட்பங்களுடன் கட்டமைக்கப்பட்டது. எங்கள் தளம் பாதுகாப்பான அங்கீகாரத்திற்காக Google OAuth உடன் ஒருங்கிணைக்கப்பட்டுள்ளது மற்றும் ஆஃப்லைன் செயல்பாட்டிற்காக முற்போக்கு வலை பயன்பாடு (PWA) தொழில்நுட்பத்தைப் பயன்படுத்துகிறது.',
+                    healthcare_impact: 'சுகாதார தாக்கம்',
+                    impact_desc: 'MedTech கிராமப்புற மற்றும் குறைவாக சேவை செய்யப்பட்ட பகுதிகளில் சுகாதார சவால்களை நிவர்த்தி செய்வதற்காக குறிப்பாக வடிவமைக்கப்பட்டுள்ளது, இது சுகாதார வல்லுநர்களுக்கு இடம் அல்லது வள தடைகளைப் பொருட்படுத்தாமல் தரமான பராமரிப்பை வழங்க தேவையான கருவிகளை வழங்குகிறது.',
+                    compliance_security: 'இணக்கம் மற்றும் பாதுகாப்பு',
+                    compliance_desc: 'எங்கள் தளம் சர்வதேச சுகாதார தரநிலைகளை பின்பற்றுகிறது மற்றும் HIPAA மற்றும் GDPR இணக்கத்தை உறுதிப்படுத்தும் போது நோயாளி தரவைப் பாதுகாக்க வலுவான பாதுகாப்பு நடவடிக்கைகளை செயல்படுத்துகிறது.',
+                    future_vision: 'எதிர்கால பார்வை',
+                    vision_desc: 'ஒவ்வொரு சுகாதார வல்லுநரும் மேம்பட்ட நோயறிதல் கருவிகள் மற்றும் விரிவான மருத்துவ அறிவு அணுகலைக் கொண்டிருக்கும் உலகை நாங்கள் கற்பனை செய்கிறோம், இது மேம்பட்ட நோயாளி முடிவுகள் மற்றும் மிகவும் திறமையான சுகாதார வழங்கலுக்கு வழிவகுக்கிறது.',
+                    ai_assistant: 'AI உதவியாளர்',
+                    welcome_message: 'வணக்கம்! நான் உங்கள் AI சுகாதார உதவியாளர். இன்று நான் உங்களுக்கு எவ்வாறு உதவ முடியும்?',
+                    quick_symptoms: 'அறிகுறிகளை சரிபார்க்கவும்',
+                    quick_diagnosis: 'நோயறிதலைப் பெறவும்',
+                    quick_treatment: 'சிகிச்சை தகவல்',
+                    quick_mental_health: 'மன ஆரோக்கியம்',
+                    quick_emergency: 'அவசர உதவி',
+                    chat_placeholder: 'உங்கள் செய்தியை தட்டச்சு செய்யவும்...',
+                    chatbot_thinking: 'AI சிந்திக்கிறது...',
+                    chatbot_error: 'மன்னிக்கவும், நான் ஒரு பிழையை எதிர்கொண்டேன். மீண்டும் முயற்சிக்கவும்.',
+                    chatbot_help: 'நான் உங்களுக்கு உதவ முடியும்:\n• அறிகுறி பகுப்பாய்வு\n• நோய் தகவல்\n• சிகிச்சை வழிகாட்டுதல்\n• மன ஆரோக்கிய ஆதரவு\n• அவசர நெறிமுறைகள்\n• மருத்துவ சொற்களஞ்சியம்\n\nநீங்கள் என்ன தெரிந்து கொள்ள விரும்புகிறீர்கள்?'
+                },
+                te: {
+                    solutions: 'AI-రోగనిర్ధారణ',
+                    solutions_desc: 'ఏదైనా వ్యాధికి సమగ్ర రోగనిర్ధారణ సూచనలు మరియు రోజువారీ చెక్‌లిస్ట్‌లను పొందండి',
+                    disease_input: 'సంపూర్ణ రోగనిర్ధారణ గైడ్ కోసం వ్యాధిని నమోదు చేయండి',
+                    disease_placeholder: 'ఉదా., మధుమేహం, అధిక రక్తపోటు, మలేరియా, మొదలైనవి.',
+                    generate_guide: 'రోగనిర్ధారణ గైడ్‌ను రూపొందించండి',
+                    care_settings: 'రోగి సంరక్షణ నిర్వహణ',
+                    care_settings_desc: 'సమగ్ర రోగి సమాచారం మరియు లక్షణాల ట్రాకింగ్ వ్యవస్థ',
+                    diagnostic_workflow: 'సంపూర్ణ రోగనిర్ధారణ వర్క్‌ఫ్లో',
+                    diagnostic_workflow_desc: 'ప్రవేశం నుండి చికిత్స వరకు దశలవారీ రోగి అంచనా',
+                    start_new_case: 'కొత్త కేసును ప్రారంభించండి',
+                    patient_info: 'రోగి సమాచారం',
+                    patient_info_desc: 'రోగి జనాభా, వైద్య చరిత్ర మరియు ముఖ్య సమాచారాన్ని నిర్వహించండి',
+                    manage_patients: 'రోగులను నిర్వహించండి',
+                    full_diagnostic: 'సంపూర్ణ రోగనిర్ధారణ వ్యవస్థ',
+                    full_diagnostic_desc: 'సంపూర్ణ AI-నడిచే రోగనిర్ధారణ మరియు చికిత్స వ్యవస్థను యాక్సెస్ చేయండి',
+                    open_diagnostic: 'రోగనిర్ధారణ వ్యవస్థను తెరవండి',
+                    symptoms_vitals: 'లక్షణాలు మరియు ముఖ్య సంకేతాలు',
+                    symptoms_vitals_desc: 'రోగి యొక్క లక్షణాలు, ముఖ్య సంకేతాలు మరియు ఆరోగ్య సూచికలను ట్రాక్ చేయండి',
+                    track_symptoms: 'లక్షణాలను ట్రాక్ చేయండి',
+                    diagnosis_results: 'రోగనిర్ధారణ మరియు ఫలితాలు',
+                    diagnosis_results_desc: 'రోగనిర్ధారణ ఫలితాలు, చికిత్స సిఫార్సులు మరియు అంతర్దృష్టులను చూడండి',
+                    view_results: 'ఫలితాలను చూడండి',
+                    dosage_interactions: 'మోతాదు మరియు పరస్పర చర్యలు',
+                    dosage_interactions_desc: 'మందుల మోతాదును లెక్కించండి మరియు మందుల పరస్పర చర్యలను తనిఖీ చేయండి',
+                    dosage_calculator: 'మోతాదు కాలిక్యులేటర్',
+                    knowledge_base: 'జ్ఞాన ఆధారం',
+                    knowledge_base_desc: 'వైద్య జ్ఞానం మరియు చికిత్స ప్రోటోకాల్‌లను యాక్సెస్ చేయండి',
+                    kb_access: 'జ్ఞాన ఆధారం',
+                    diagnosis_history: 'రోగనిర్ధారణ చరిత్ర',
+                    diagnosis_history_desc: 'రోగి రోగనిర్ధారణ చరిత్రను చూడండి మరియు నిర్వహించండి',
+                    view_history: 'చరిత్రను చూడండి',
+                    resources: 'వైద్య వనరులు',
+                    resources_desc: 'సమగ్ర వైద్య జ్ఞానం మరియు చికిత్స మార్గదర్శకాలు',
+                    treatment_protocols: 'చికిత్స ప్రోటోకాల్‌లు',
+                    treatment_protocols_desc: 'వ్యక్తిగత చికిత్స ప్రోటోకాల్‌లను పొందడానికి వైద్య ఫైళ్లను అప్‌లోడ్ చేయండి',
+                    upload_protocols: 'అప్‌లోడ్ చేయండి మరియు ప్రోటోకాల్‌లను పొందండి',
+                    emergency_guidelines: 'అత్యవసర మార్గదర్శకాలు',
+                    emergency_guidelines_desc: 'దశలవారీ అత్యవసర ప్రతిస్పందన విధానాలు మరియు క్లిష్టమైన సంరక్షణ ప్రోటోకాల్‌లు',
+                    emergency_guide: 'అత్యవసర గైడ్',
+                    clinical_guidelines: 'క్లినికల్ మార్గదర్శకాలు',
+                    clinical_guidelines_desc: 'తాజా క్లినికల్ ప్రాక్టీస్ మార్గదర్శకాలు మరియు సిఫార్సులు',
+                    clinical_access: 'క్లినికల్ మార్గదర్శకాలు',
+                    about: 'MedTech గురించి',
+                    about_desc: 'మా AI-నడిచే ఆరోగ్య సంరక్షణ ప్లాట్‌ఫారమ్ గురించి మరింత తెలుసుకోండి',
+                    share_feedback: 'మీ అభిప్రాయాన్ని పంచుకోండి',
+                    feedback_desc: 'మా ఆలోచనలు, సూచనలు మరియు మా ప్లాట్‌ఫారమ్‌తో మీ అనుభవాలను పంచుకోవడం ద్వారా MedTech-ను మెరుగుపరచడంలో మాకు సహాయపడండి.',
+                    give_feedback: 'అభిప్రాయం ఇవ్వండి',
+                    feedback_click: 'అభిప్రాయాన్ని పంచుకొని MedTech-ను మెరుగుపరచడంలో మాకు సహాయపడటానికి ఇక్కడ క్లిక్ చేయండి',
+                    login: 'లాగిన్',
+                    logout: 'లాగ్ అవుట్',
+                    search_placeholder: 'వెతకండి',
+                    disease_name: 'వ్యాధి పేరు',
+                    our_mission: 'మా లక్ష్యం',
+                    mission_desc: 'అందుబాటులో ఉన్న, ఖచ్చితమైన మరియు సమగ్ర రోగనిర్ధారణ సాధనాలను అందించడం ద్వారా ఆరోగ్య సంరక్షణ నిపుణులను శక్తివంతం చేయడం మరియు ప్రపంచవ్యాప్తంగా రోగి ఫలితాలను మెరుగుపరచడం ద్వారా ఆరోగ్య సంరక్షణను ప్రజాస్వామ్యీకరించడం.',
+                    key_features: 'ముఖ్య లక్షణాలు',
+                    feature_ai: 'AI-నడిచే లక్షణ విశ్లేషణ మరియు అవకలన రోగనిర్ధారణ',
+                    feature_protocols: 'భారతీయ ఆరోగ్య సంరక్షణ మార్గదర్శకాలతో సమలేఖనంలో ఉన్న సమగ్ర చికిత్స ప్రోటోకాల్‌లు',
+                    feature_drugs: 'రియల్-టైమ్ మందుల పరస్పర చర్య తనిఖీ మరియు మోతాదు గణనలు',
+                    feature_multilingual: 'హిందీ, తమిళం, తెలుగు మరియు బెంగాలీ కోసం బహుభాషా మద్దతు',
+                    feature_offline: 'దూర మరియు గ్రామీణ ఆరోగ్య సంరక్షణ సెట్టింగ్‌ల కోసం ఆఫ్‌లైన్ కార్యాచరణ',
+                    feature_data: 'సురక్షిత లాగిన్ వ్యవస్థలతో రోగి డేటా నిర్వహణ',
+                    feature_knowledge: 'సాక్ష్య-ఆధారిత వైద్య జ్ఞాన ఆధారం',
+                    feature_emergency: 'అత్యవసర సంరక్షణ ప్రోటోకాల్‌లు మరియు ఎరుపు జెండా గుర్తింపు',
+                    technology_stack: 'టెక్నాలజీ స్టాక్',
+                    tech_desc: 'అధునాతన JavaScript, మెషిన్ లెర్నింగ్ అల్గోరిథమ్‌లు మరియు రెస్పాన్సివ్ డిజైన్ సూత్రాలతో సహా ఆధునిక వెబ్ టెక్నాలజీలతో నిర్మించబడింది. మా ప్లాట్‌ఫారమ్ సురక్షిత ప్రమాణీకరణ కోసం Google OAuthతో సమగ్రీకృతమై ఉంది మరియు ఆఫ్‌లైన్ కార్యాచరణ కోసం ప్రోగ్రెసివ్ వెబ్ అప్ (PWA) టెక్నాలజీని ఉపయోగిస్తుంది.',
+                    healthcare_impact: 'ఆరోగ్య సంరక్షణ ప్రభావం',
+                    impact_desc: 'MedTech గ్రామీణ మరియు తక్కువ సేవలు అందించిన ప్రాంతాలలో ఆరోగ్య సంరక్షణ సవాళ్లను పరిష్కరించడానికి ప్రత్యేకంగా రూపొందించబడింది, ఇది ఆరోగ్య సంరక్షణ నిపుణులకు స్థానం లేదా వనరుల నిర్బంధాలను లెక్కించకుండా నాణ్యమైన సంరక్షణను అందించడానికి అవసరమైన సాధనాలను అందిస్తుంది.',
+                    compliance_security: 'అనుసరణ మరియు భద్రత',
+                    compliance_desc: 'మా ప్లాట్‌ఫారమ్ అంతర్జాతీయ ఆరోగ్య సంరక్షణ ప్రమాణాలను పాటిస్తుంది మరియు HIPAA మరియు GDPR అనుసరణను నిర్ధారిస్తూ రోగి డేటాను రక్షించడానికి బలమైన భద్రతా చర్యలను అమలు చేస్తుంది.',
+                    future_vision: 'భవిష్యత్ దృష్టి',
+                    vision_desc: 'ప్రతి ఆరోగ్య సంరక్షణ నిపుణుడికి అధునాతన రోగనిర్ధారణ సాధనాలు మరియు సమగ్ర వైద్య జ్ఞానం యాక్సెస్ ఉన్న ప్రపంచాన్ని మేము ఊహిస్తున్నాము, ఇది మెరుగైన రోగి ఫలితాలు మరియు మరింత సమర్థవంతమైన ఆరోగ్య సంరక్షణ వితరణకు దారి తీస్తుంది.',
+                    ai_assistant: 'AI సహాయకుడు',
+                    welcome_message: 'హలో! నేను మీ AI ఆరోగ్య సహాయకుడిని. ఈరోజు నేను మీకు ఎలా సహాయపడగలను?',
+                    quick_symptoms: 'లక్షణాలను తనిఖీ చేయండి',
+                    quick_diagnosis: 'నిర్ధారణ పొందండి',
+                    quick_treatment: 'చికిత్స సమాచారం',
+                    quick_mental_health: 'మానసిక ఆరోగ్యం',
+                    quick_emergency: 'అత్యవసర సహాయం',
+                    chat_placeholder: 'మీ సందేశాన్ని టైప్ చేయండి...',
+                    chatbot_thinking: 'AI ఆలోచిస్తోంది...',
+                    chatbot_error: 'క్షమించండి, నేను ఒక లోపాన్ని ఎదుర్కొన్నాను. దయచేసి మళ్లీ ప్రయత్నించండి.',
+                    chatbot_help: 'నేను మీకు సహాయపడగలను:\n• లక్షణ విశ్లేషణ\n• వ్యాధి సమాచారం\n• చికిత్స మార్గదర్శకత్వం\n• మానసిక ఆరోగ్య సహాయం\n• అత్యవసర ప్రోటోకాల్‌లు\n• వైద్య పదజాలం\n\nమీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?'
+                },
+                bn: {
+                    solutions: 'AI-রোগ নির্ণয়',
+                    solutions_desc: 'যেকোনো রোগের জন্য বিস্তৃত রোগ নির্ণয় নির্দেশিকা এবং দৈনিক চেকলিস্ট পান',
+                    disease_input: 'সম্পূর্ণ রোগ নির্ণয় গাইডের জন্য রোগের নাম লিখুন',
+                    disease_placeholder: 'যেমন, ডায়াবেটিস, উচ্চ রক্তচাপ, ম্যালেরিয়া, ইত্যাদি।',
+                    generate_guide: 'রোগ নির্ণয় গাইড তৈরি করুন',
+                    care_settings: 'রোগী যত্ন ব্যবস্থাপনা',
+                    care_settings_desc: 'বিস্তৃত রোগী তথ্য এবং লক্ষণ ট্র্যাকিং সিস্টেম',
+                    diagnostic_workflow: 'সম্পূর্ণ রোগ নির্ণয় ওয়ার্কফ্লো',
+                    diagnostic_workflow_desc: 'ভর্তি থেকে চিকিৎসা পর্যন্ত ধাপে ধাপে রোগী মূল্যায়ন',
+                    start_new_case: 'নতুন কেস শুরু করুন',
+                    patient_info: 'রোগী তথ্য',
+                    patient_info_desc: 'রোগীর জনসংখ্যাতাত্ত্বিক, চিকিৎসা ইতিহাস এবং গুরুত্বপূর্ণ তথ্য পরিচালনা করুন',
+                    manage_patients: 'রোগীদের পরিচালনা করুন',
+                    full_diagnostic: 'সম্পূর্ণ রোগ নির্ণয় সিস্টেম',
+                    full_diagnostic_desc: 'সম্পূর্ণ AI-চালিত রোগ নির্ণয় এবং চিকিৎসা সিস্টেম অ্যাক্সেস করুন',
+                    open_diagnostic: 'রোগ নির্ণয় সিস্টেম খুলুন',
+                    symptoms_vitals: 'লক্ষণ এবং গুরুত্বপূর্ণ লক্ষণ',
+                    symptoms_vitals_desc: 'রোগীর লক্ষণ, গুরুত্বপূর্ণ লক্ষণ এবং স্বাস্থ্য সূচক ট্র্যাক করুন',
+                    track_symptoms: 'লক্ষণ ট্র্যাক করুন',
+                    diagnosis_results: 'রোগ নির্ণয় এবং ফলাফল',
+                    diagnosis_results_desc: 'রোগ নির্ণয় ফলাফল, চিকিৎসা সুপারিশ এবং অন্তর্দৃষ্টি দেখুন',
+                    view_results: 'ফলাফল দেখুন',
+                    dosage_interactions: 'ডোজ এবং ইন্টারঅ্যাকশন',
+                    dosage_interactions_desc: 'ওষুধের ডোজ গণনা করুন এবং ওষুধের ইন্টারঅ্যাকশন পরীক্ষা করুন',
+                    dosage_calculator: 'ডোজ ক্যালকুলেটর',
+                    knowledge_base: 'জ্ঞান ভান্ডার',
+                    knowledge_base_desc: 'চিকিৎসা জ্ঞান এবং চিকিৎসা প্রোটোকল অ্যাক্সেস করুন',
+                    kb_access: 'জ্ঞান ভান্ডার',
+                    diagnosis_history: 'রোগ নির্ণয় ইতিহাস',
+                    diagnosis_history_desc: 'রোগীর রোগ নির্ণয় ইতিহাস দেখুন এবং পরিচালনা করুন',
+                    view_history: 'ইতিহাস দেখুন',
+                    resources: 'চিকিৎসা সম্পদ',
+                    resources_desc: 'বিস্তৃত চিকিৎসা জ্ঞান এবং চিকিৎসা নির্দেশিকা',
+                    treatment_protocols: 'চিকিৎসা প্রোটোকল',
+                    treatment_protocols_desc: 'ব্যক্তিগত চিকিৎসা প্রোটোকল পেতে চিকিৎসা ফাইল আপলোড করুন',
+                    upload_protocols: 'আপলোড করুন এবং প্রোটোকল পান',
+                    emergency_guidelines: 'জরুরি নির্দেশিকা',
+                    emergency_guidelines_desc: 'ধাপে ধাপে জরুরি প্রতিক্রিয়া পদ্ধতি এবং গুরুতর যত্ন প্রোটোকল',
+                    emergency_guide: 'জরুরি গাইড',
+                    clinical_guidelines: 'ক্লিনিকাল নির্দেশিকা',
+                    clinical_guidelines_desc: 'সর্বশেষ ক্লিনিকাল অনুশীলন নির্দেশিকা এবং সুপারিশ',
+                    clinical_access: 'ক্লিনিকাল নির্দেশিকা',
+                    about: 'MedTech সম্পর্কে',
+                    about_desc: 'আমাদের AI-চালিত স্বাস্থ্যসেবা প্ল্যাটফর্ম সম্পর্কে আরও জানুন',
+                    share_feedback: 'আপনার মতামত শেয়ার করুন',
+                    feedback_desc: 'আমাদের চিন্তাভাবনা, পরামর্শ এবং আমাদের প্ল্যাটফর্মের সাথে আপনার অভিজ্ঞতা শেয়ার করে MedTech উন্নত করতে আমাদের সাহায্য করুন।',
+                    give_feedback: 'মতামত দিন',
+                    feedback_click: 'মতামত শেয়ার করে MedTech উন্নত করতে আমাদের সাহায্য করতে এখানে ক্লিক করুন',
+                    login: 'লগইন',
+                    logout: 'লগআউট',
+                    search_placeholder: 'অনুসন্ধান করুন',
+                    disease_name: 'রোগের নাম',
+                    our_mission: 'আমাদের মিশন',
+                    mission_desc: 'স্বাস্থ্যসেবা পেশাদারদের ক্ষমতায়ন এবং বিশ্বব্যাপী রোগীর ফলাফল উন্নত করার জন্য অ্যাক্সেসযোগ্য, সঠিক এবং বিস্তৃত রোগ নির্ণয় সরঞ্জাম প্রদানের মাধ্যমে স্বাস্থ্যসেবাকে গণতান্ত্রিক করা।',
+                    key_features: 'মূল বৈশিষ্ট্য',
+                    feature_ai: 'AI-চালিত লক্ষণ বিশ্লেষণ এবং পার্থক্যমূলক রোগ নির্ণয়',
+                    feature_protocols: 'ভারতীয় স্বাস্থ্যসেবা নির্দেশিকাগুলির সাথে সারিবদ্ধ বিস্তৃত চিকিৎসা প্রোটোকল',
+                    feature_drugs: 'রিয়েল-টাইম ওষুধের ইন্টারঅ্যাকশন চেকিং এবং ডোজ গণনা',
+                    feature_multilingual: 'হিন্দি, তামিল, তেলুগু এবং বাংলার জন্য বহুভাষিক সমর্থন',
+                    feature_offline: 'দূরবর্তী এবং গ্রামীণ স্বাস্থ্যসেবা সেটিংসের জন্য অফলাইন কার্যকারিতা',
+                    feature_data: 'নিরাপদ লগইন সিস্টেম সহ রোগী ডেটা ব্যবস্থাপনা',
+                    feature_knowledge: 'প্রমাণ-ভিত্তিক চিকিৎসা জ্ঞান ভান্ডার',
+                    feature_emergency: 'জরুরি যত্ন প্রোটোকল এবং লাল পতাকা সনাক্তকরণ',
+                    technology_stack: 'প্রযুক্তি স্ট্যাক',
+                    tech_desc: 'উন্নত JavaScript, মেশিন লার্নিং অ্যালগরিদম এবং রেসপন্সিভ ডিজাইন নীতিসহ আধুনিক ওয়েব প্রযুক্তি দিয়ে নির্মিত। আমাদের প্ল্যাটফর্ম নিরাপদ প্রমাণীকরণের জন্য Google OAuth এর সাথে একীভূত এবং অফলাইন কার্যকারিতার জন্য প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) প্রযুক্তি ব্যবহার করে।',
+                    healthcare_impact: 'স্বাস্থ্যসেবা প্রভাব',
+                    impact_desc: 'MedTech বিশেষভাবে গ্রামীণ এবং কম সেবিত এলাকায় স্বাস্থ্যসেবা চ্যালেঞ্জ মোকাবেলার জন্য ডিজাইন করা হয়েছে, যা স্বাস্থ্যসেবা পেশাদারদের অবস্থান বা সম্পদ সীমাবদ্ধতা নির্বিশেষে মানসম্পন্ন যত্ন প্রদানের জন্য প্রয়োজনীয় সরঞ্জাম সরবরাহ করে।',
+                    compliance_security: 'সম্মতি এবং নিরাপত্তা',
+                    compliance_desc: 'আমাদের প্ল্যাটফর্ম আন্তর্জাতিক স্বাস্থ্যসেবা মানদণ্ড মেনে চলে এবং HIPAA এবং GDPR সম্মতি নিশ্চিত করার সময় রোগীর ডেটা রক্ষা করার জন্য শক্তিশালী নিরাপত্তা ব্যবস্থা প্রয়োগ করে।',
+                    future_vision: 'ভবিষ্যতের দৃষ্টিভঙ্গি',
+                    vision_desc: 'আমরা এমন একটি বিশ্বের কল্পনা করি যেখানে প্রতিটি স্বাস্থ্যসেবা পেশাদারের উন্নত রোগ নির্ণয় সরঞ্জাম এবং বিস্তৃত চিকিৎসা জ্ঞানের অ্যাক্সেস রয়েছে, যা উন্নত রোগীর ফলাফল এবং আরও দক্ষ স্বাস্থ্যসেবা সরবরাহের দিকে নিয়ে যায়।',
+                    ai_assistant: 'AI সহায়ক',
+                    welcome_message: 'হ্যালো! আমি আপনার AI স্বাস্থ্যসেবা সহায়ক। আজ আমি আপনাকে কীভাবে সাহায্য করতে পারি?',
+                    quick_symptoms: 'লক্ষণ পরীক্ষা করুন',
+                    quick_diagnosis: 'রোগ নির্ণয় পান',
+                    quick_treatment: 'চিকিৎসা তথ্য',
+                    quick_mental_health: 'মানসিক স্বাস্থ্য',
+                    quick_emergency: 'জরুরি সাহায্য',
+                    chat_placeholder: 'আপনার বার্তা টাইপ করুন...',
+                    chatbot_thinking: 'AI চিন্তা করছে...',
+                    chatbot_error: 'দুঃখিত, আমি একটি ত্রুটির সম্মুখীন হয়েছি। অনুগ্রহ করে আবার চেষ্টা করুন।',
+                    chatbot_help: 'আমি আপনাকে সাহায্য করতে পারি:\n• লক্ষণ বিশ্লেষণ\n• রোগের তথ্য\n• চিকিৎসা নির্দেশনা\n• মানসিক স্বাস্থ্য সহায়তা\n• জরুরি প্রোটোকল\n• চিকিৎসা পরিভাষা\n\nআপনি কী জানতে চান?'
+                }
+            };
+        }
+
+        // Language switching functionality
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('medtech_lang', lang);
+            updateLanguage();
+        }
+
+        // Update all content based on current language
+        function updateLanguage() {
+            // Update all elements with data-i18n attributes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                el.textContent = t(key);
+            });
+
+            // Update search placeholder
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.placeholder = t('search_placeholder');
+            }
+
+            // Update language select
+            const langSelect = document.getElementById('language-select');
+            if (langSelect) {
+                langSelect.value = currentLanguage;
+            }
+        }
+
+        // Initialize language system
+        function initLanguage() {
+            const langSelect = document.getElementById('language-select');
+            if (langSelect) {
+                langSelect.value = currentLanguage;
+                langSelect.addEventListener('change', (e) => {
+                    switchLanguage(e.target.value);
+                });
+            }
+            updateLanguage();
+        }
+
+        // Chatbot functionality
+        let chatbotOpen = false;
+        let chatHistory = [];
+
+        function toggleChatbot() {
+            const chatbot = document.getElementById('chatbot-container');
+            chatbotOpen = !chatbotOpen;
+            
+            if (chatbotOpen) {
+                chatbot.classList.add('show');
+                // Set welcome message time
+                const welcomeTime = document.getElementById('welcome-time');
+                if (welcomeTime) {
+                    welcomeTime.textContent = new Date().toLocaleTimeString();
+                }
+                // Focus on input
+                setTimeout(() => {
+                    const input = document.getElementById('chatbot-input');
+                    if (input) input.focus();
+                }, 100);
+            } else {
+                chatbot.classList.remove('show');
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Process message and get AI response
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function sendQuickMessage(type) {
+            if (type === 'mental-health') {
+                // Get mental health general advice
+                if (window.mentalHealthData && window.mentalHealthData.loaded) {
+                    const response = window.mentalHealthData.getGeneralMentalHealthAdvice();
+                    addMessage(formatMentalHealthResponse(response), 'bot');
+                } else {
+                    addMessage(getMentalHealthFallbackResponse('mental health'), 'bot');
+                }
+                return;
+            }
+            
+            const messages = {
+                symptoms: t('quick_symptoms') + ' - ' + t('chatbot_help'),
+                diagnosis: t('quick_diagnosis') + ' - ' + t('chatbot_help'),
+                treatment: t('quick_treatment') + ' - ' + t('chatbot_help'),
+                emergency: t('quick_emergency') + ' - ' + t('chatbot_help')
+            };
+            
+            const message = messages[type] || t('chatbot_help');
+            addMessage(message, 'bot');
+        }
+
+        function addMessage(content, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chatbot-message ${sender}-message`;
+            
+            const time = new Date().toLocaleTimeString();
+            
+            messageDiv.innerHTML = `
+                <div class="message-content">${content}</div>
+                <div class="message-time">${time}</div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Store in history
+            chatHistory.push({ content, sender, time });
+        }
+
+        function getAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Check comprehensive knowledge base first
+            if (window.chatbotKnowledgeBase) {
+                const knowledgeResponse = window.chatbotKnowledgeBase.getResponse(message, currentLanguage);
+                if (knowledgeResponse) {
+                    return knowledgeResponse;
+                }
+            }
+            
+            // Check for mental health queries
+            if (window.mentalHealthData && window.mentalHealthData.loaded) {
+                const mentalHealthResponse = window.mentalHealthData.getMentalHealthResponse(message);
+                if (mentalHealthResponse) {
+                    return formatMentalHealthResponse(mentalHealthResponse);
+                }
+            }
+            
+            // Mental health keywords (fallback if CSV not loaded)
+            if (message.includes('mental health') || message.includes('anxiety') || message.includes('depression') || 
+                message.includes('stress') || message.includes('panic') || message.includes('bipolar') ||
+                message.includes('ptsd') || message.includes('ocd') || message.includes('adhd') ||
+                message.includes('schizophrenia') || message.includes('suicide') || message.includes('therapy') ||
+                message.includes('counseling') || message.includes('psychiatrist') || message.includes('psychologist') ||
+                message.includes('मानसिक स्वास्थ्य') || message.includes('चिंता') || message.includes('अवसाद') ||
+                message.includes('तनाव') || message.includes('மன ஆரோக்கியம்') || message.includes('கவலை') ||
+                message.includes('மனச்சோர்வு') || message.includes('అభివృద్ధి') || message.includes('ఆందోళన') ||
+                message.includes('মানসিক স্বাস্থ্য') || message.includes('উদ্বেগ') || message.includes('হতাশা')) {
+                
+                return getMentalHealthFallbackResponse(message);
+            }
+            
+            // General help queries
+            if (message.includes('help') || message.includes('मदद') || message.includes('உதவி') || message.includes('సహాయం') || message.includes('সাহায্য')) {
+                return t('chatbot_help');
+            }
+            
+            // Default response with more helpful information
+            return `🤖 **AI Assistant Response**
+
+I understand you're asking about medical information. I can help you with:
+
+**🏥 Medical Topics:**
+• Fever symptoms and treatment
+• Headache types and management
+• Cough causes and remedies
+• Pain management strategies
+• Emergency situations
+• Diabetes information
+• Blood pressure management
+• Mental health support
+
+**💡 How to get better responses:**
+• Be specific about your symptoms
+• Ask about particular conditions
+• Use keywords like "fever symptoms", "headache treatment", etc.
+• Try the quick action buttons below
+
+**📞 For specific medical advice, please consult with a healthcare professional.**
+
+*What specific health topic would you like to know more about?*`;
+        }
+
+        function formatMentalHealthResponse(response) {
+            if (response.type === 'condition_info') {
+                return `🧠 **${response.condition}**
+
+**Symptoms:** ${response.symptoms}
+
+**Treatment Options:** ${response.treatment}
+
+**Self-Care Tips:** ${response.self_care}
+
+**⚠️ Emergency Signs:** ${response.emergency_signs}
+
+**📞 Resources:** ${response.resources}
+
+*Please consult with a mental health professional for proper diagnosis and treatment.*`;
+            } else if (response.type === 'general_advice') {
+                return `🧠 **Mental Health Support**
+
+${response.message}
+
+**📞 Crisis Resources:**
+${response.resources}
+
+*Remember: It's okay to ask for help. Mental health is just as important as physical health.*`;
+            }
+            return response.message || 'Mental health support information is available. Please consult with a mental health professional for personalized care.';
+        }
+
+        function getMentalHealthFallbackResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('anxiety') || lowerMessage.includes('worry') || lowerMessage.includes('panic')) {
+                return `🧠 **Anxiety Support**
+
+**Common Symptoms:** Restlessness, excessive worry, panic attacks, difficulty concentrating, sleep problems
+
+**Treatment Options:** Cognitive Behavioral Therapy (CBT), medication (SSRIs), relaxation techniques
+
+**Self-Care:** Deep breathing exercises, regular exercise, mindfulness meditation, adequate sleep
+
+**⚠️ Emergency:** Severe panic attacks, suicidal thoughts, inability to function daily
+
+**📞 Crisis Line:** National Suicide Prevention Lifeline: 988`;
+            }
+            
+            if (lowerMessage.includes('depression') || lowerMessage.includes('sad') || lowerMessage.includes('hopeless')) {
+                return `🧠 **Depression Support**
+
+**Common Symptoms:** Persistent sadness, loss of interest, fatigue, changes in appetite, sleep disturbances
+
+**Treatment Options:** Antidepressants, psychotherapy, light therapy
+
+**Self-Care:** Regular exercise, social connections, healthy diet, maintaining routine
+
+**⚠️ Emergency:** Suicidal ideation, self-harm, complete social isolation
+
+**📞 Crisis Line:** Crisis Text Line: Text HOME to 741741`;
+            }
+            
+            if (lowerMessage.includes('suicide') || lowerMessage.includes('self-harm') || lowerMessage.includes('end life')) {
+                return `🚨 **CRISIS SUPPORT**
+
+**If you're having thoughts of suicide or self-harm, please reach out immediately:**
+
+📞 **National Suicide Prevention Lifeline: 988**
+📱 **Crisis Text Line: Text HOME to 741741**
+🚑 **Emergency Services: 911**
+
+**You are not alone. Help is available 24/7.**
+
+*This is a serious matter. Please contact emergency services or a mental health professional immediately.*`;
+            }
+            
+            return `🧠 **Mental Health Support**
+
+Mental health is an important part of overall well-being. Here are some general resources:
+
+**Self-Care Tips:**
+• Practice self-care regularly
+• Maintain social connections
+• Get adequate sleep
+• Exercise regularly
+• Practice mindfulness or meditation
+• Seek professional help when needed
+
+**📞 Crisis Resources:**
+• National Suicide Prevention Lifeline: 988
+• Crisis Text Line: Text HOME to 741741
+• Emergency Services: 911
+
+*Please consult with a mental health professional for personalized care and support.*`;
+        }
+
+        // Handle Enter key in chatbot input
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatbotInput = document.getElementById('chatbot-input');
+            if (chatbotInput) {
+                chatbotInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+
+        // Add CSS for loading animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            
+            .comprehensive-guide {
+                max-width: 100%;
+            }
+            
+            .guide-header {
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 2rem;
+                border-radius: 0.75rem;
+                margin-bottom: 2rem;
+            }
+            
+            .guide-meta {
+                display: flex;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .category, .severity {
+                background: rgba(255, 255, 255, 0.2);
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .severity.high {
+                background: #ef4444;
+            }
+            
+            .severity.medium {
+                background: #f59e0b;
+            }
+            
+            .guide-section {
+                background: #f9fafb;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.75rem;
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .guide-section h3 {
+                color: #1f2937;
+                margin-bottom: 1rem;
+                font-size: 1.3rem;
+            }
+            
+            .vital-signs {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+            
+            .vital-item {
+                background: white;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                border: 1px solid #e5e7eb;
+            }
+            
+            .treatment-options {
+                display: grid;
+                gap: 1rem;
+            }
+            
+            .treatment-type {
+                background: white;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                border: 1px solid #e5e7eb;
+            }
+            
+            .treatment-type h4 {
+                color: #10b981;
+                margin-bottom: 0.5rem;
+            }
+            
+            .treatment-type ul {
+                margin: 0;
+                padding-left: 1.5rem;
+            }
+            
+            .red-flags {
+                background: #fef2f2;
+                border-color: #fecaca;
+            }
+            
+            .red-flag-list {
+                display: grid;
+                gap: 0.5rem;
+            }
+            
+            .red-flag-item {
+                background: white;
+                padding: 0.75rem;
+                border-radius: 0.5rem;
+                border-left: 4px solid #ef4444;
+                color: #991b1b;
+                font-weight: 500;
+            }
+            
+            .guide-footer {
+                background: #f0f9ff;
+                border: 1px solid #bae6fd;
+                border-radius: 0.75rem;
+                padding: 1.5rem;
+                margin-top: 2rem;
+            }
+            
+            .important-notes h4 {
+                color: #0369a1;
+                margin-bottom: 1rem;
+            }
+            
+            .important-notes ul {
+                margin: 0;
+                padding-left: 1.5rem;
+            }
+            
+            .important-notes li {
+                margin-bottom: 0.5rem;
+                color: #374151;
+            }
+            
+            /* File upload styles */
+            .file-upload-area {
+                border: 2px dashed #d1d5db;
+                border-radius: 0.75rem;
+                padding: 3rem 2rem;
+                text-align: center;
+                background: #f9fafb;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            
+            .file-upload-area:hover {
+                border-color: #10b981;
+                background: #f0fdf4;
+            }
+            
+            .upload-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+            
+            .file-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.75rem;
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .file-name {
+                font-weight: 600;
+                color: #374151;
+            }
+            
+            .file-size, .file-type {
+                color: #6b7280;
+                font-size: 0.9rem;
+            }
+            
+            .protocol-card {
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .protocol-card h5 {
+                color: #10b981;
+                margin-bottom: 1rem;
+            }
+            
+            /* Emergency guidelines styles */
+            .emergency-quick-actions {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .emergency-btn {
+                padding: 1rem;
+                border: none;
+                border-radius: 0.75rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-align: center;
+                font-size: 1rem;
+            }
+            
+            .emergency-btn.cardiac {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 2px solid #fecaca;
+            }
+            
+            .emergency-btn.cardiac:hover {
+                background: #fee2e2;
+                transform: translateY(-2px);
+            }
+            
+            .emergency-btn.respiratory {
+                background: #f0f9ff;
+                color: #0369a1;
+                border: 2px solid #bae6fd;
+            }
+            
+            .emergency-btn.respiratory:hover {
+                background: #e0f2fe;
+                transform: translateY(-2px);
+            }
+            
+            .emergency-btn.trauma {
+                background: #fef2f2;
+                color: #991b1b;
+                border: 2px solid #fecaca;
+            }
+            
+            .emergency-btn.trauma:hover {
+                background: #fee2e2;
+                transform: translateY(-2px);
+            }
+            
+            .emergency-btn.neurological {
+                background: #f3f4f6;
+                color: #374151;
+                border: 2px solid #d1d5db;
+            }
+            
+            .emergency-btn.neurological:hover {
+                background: #e5e7eb;
+                transform: translateY(-2px);
+            }
+            
+            .emergency-btn.allergic {
+                background: #fef3c7;
+                color: #92400e;
+                border: 2px solid #fde68a;
+            }
+            
+            .emergency-btn.allergic:hover {
+                background: #fde68a;
+                transform: translateY(-2px);
+            }
+            
+            .emergency-btn.poisoning {
+                background: #f3f4f6;
+                color: #374151;
+                border: 2px solid #d1d5db;
+            }
+            
+            .emergency-btn.poisoning:hover {
+                background: #e5e7eb;
+                transform: translateY(-2px);
+            }
+            
+            .emergency-protocol {
+                background: #f8fafc;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.75rem;
+                padding: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .protocol-steps, .protocol-medications, .protocol-monitoring {
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .protocol-steps h5, .protocol-medications h5, .protocol-monitoring h5 {
+                color: #1f2937;
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+            }
+            
+            .emergency-checklist {
+                background: #f0fdf4;
+                border: 1px solid #bbf7d0;
+                border-radius: 0.75rem;
+                padding: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .checklist-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .checklist-item {
+                display: flex;
+                align-items: center;
+                padding: 0.75rem;
+                background: white;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.5rem;
+            }
+            
+            .checklist-item input[type="checkbox"] {
+                margin-right: 0.75rem;
+                width: auto;
+            }
+            
+            .checklist-item label {
+                font-weight: 500;
+                color: #374151;
+                cursor: pointer;
+            }
+            
+            /* Emergency-specific checklist styles */
+            .emergency-specific-checklist {
+                background: #fef2f2;
+                border: 2px solid #fecaca;
+                border-radius: 0.75rem;
+                padding: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .emergency-specific-checklist h5 {
+                color: #991b1b;
+                margin-bottom: 1.5rem;
+                font-size: 1.2rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .checklist-actions {
+                display: flex;
+                gap: 1rem;
+                margin-top: 1.5rem;
+                justify-content: center;
+            }
+            
+            .checklist-actions .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .checklist-actions .btn-secondary {
+                background: #6b7280;
+                color: white;
+            }
+            
+            .checklist-actions .btn-secondary:hover {
+                background: #4b5563;
+            }
+            
+            /* Emergency checklist item styling */
+            .emergency-specific-checklist .checklist-item {
+                background: white;
+                border: 1px solid #fecaca;
+                border-radius: 0.5rem;
+                padding: 1rem;
+                margin-bottom: 0.75rem;
+                transition: all 0.3s ease;
+            }
+            
+            .emergency-specific-checklist .checklist-item:hover {
+                border-color: #f87171;
+                background: #fef7f7;
+            }
+            
+            .emergency-specific-checklist .checklist-item input[type="checkbox"]:checked + label {
+                color: #991b1b;
+                font-weight: 600;
+            }
+            
+            .emergency-specific-checklist .checklist-item input[type="checkbox"]:checked {
+                accent-color: #dc2626;
+            }
+            
+            /* Feedback section styles */
+            .feedback-section {
+                background: #f8fafc;
+                border: 1px solid #e5e7eb;
+                border-radius: 0.75rem;
+                padding: 2rem;
+                margin-top: 2rem;
+                text-align: center;
+            }
+            
+            .feedback-section h3 {
+                color: #1f2937;
+                margin-bottom: 1rem;
+                font-size: 1.5rem;
+            }
+            
+            .feedback-section p {
+                color: #6b7280;
+                margin-bottom: 1.5rem;
+                text-align: center;
+            }
+            
+            .feedback-box {
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                border-radius: 0.75rem;
+                padding: 2rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            
+            .feedback-box:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+                background: linear-gradient(135deg, #059669, #047857);
+            }
+            
+            .feedback-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+            
+            .feedback-box h4 {
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
+                font-weight: 600;
+            }
+            
+            .feedback-box p {
+                color: rgba(255, 255, 255, 0.9);
+                margin-bottom: 1rem;
+                font-size: 1rem;
+            }
+            
+            .feedback-arrow {
+                font-size: 1.5rem;
+                font-weight: bold;
+                opacity: 0.8;
+                transition: transform 0.3s ease;
+            }
+            
+            .feedback-box:hover .feedback-arrow {
+                transform: translateX(5px);
+            }
+            
+            .feedback-box::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: left 0.5s ease;
+            }
+            
+            .feedback-box:hover::before {
+                left: 100%;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

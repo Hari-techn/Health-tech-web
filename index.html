@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Rural Health Assistant</title>
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="app-title">Rural Health Assistant</h1>
+    <div class="header-actions">
+      <a id="login-link" href="login.html" title="Login" aria-label="Login">👤 Login</a>
+      <span id="user-display" class="user-display" hidden></span>
+      <button id="theme-toggle" title="Toggle dark mode">🌙</button>
+      <button id="logout-btn" title="Logout" hidden>↩</button>
+      <select id="language-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="bn">বাংলা</option>
+      </select>
+      <button id="install-btn" hidden>Install</button>
+      <span id="offline-badge" class="badge" hidden>Offline</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <a href="#section-patient">Patient</a>
+        <a href="#section-symptoms">Symptoms</a>
+        <a href="#section-results">Results</a>
+        <a href="#section-dosage">Dosage</a>
+        <a href="#section-kb">Knowledge</a>
+        <a href="#section-history">History</a>
+      </nav>
+    </aside>
+
+    <main class="container">
+      <section id="section-history" class="card" hidden>
+        <h2 data-i18n="diagnosis_history">Diagnosis History</h2>
+        <div id="history-list"></div>
+        <div class="actions">
+          <button id="clear-history-btn" class="ghost" data-i18n="clear_history">Clear History</button>
+        </div>
+      </section>
+      <section id="section-patient" class="card">
+        <h2 data-i18n="patient_info">Patient Information</h2>
+        <div id="patient-status" class="patient-status" style="margin-bottom: 1rem; padding: 0.5rem; border-radius: 0.25rem; font-size: 0.9rem; font-weight: 500;">
+          <span id="login-status-text">🔓 Not logged in - Patient data will not be saved</span>
+        </div>
+        <form id="patient-form">
+          <div class="grid">
+            <label>
+              <span data-i18n="age">Age</span>
+              <input type="number" id="age" min="0" max="120" required>
+            </label>
+            <label>
+              <span data-i18n="sex">Sex</span>
+              <select id="sex" required>
+                <option value="female" data-i18n="female">Female</option>
+                <option value="male" data-i18n="male">Male</option>
+                <option value="other" data-i18n="other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="weight">Weight (kg)</span>
+              <input type="number" id="weight" min="1" max="400">
+            </label>
+            <label>
+              <span data-i18n="pregnant">Pregnant</span>
+              <select id="pregnant">
+                <option value="no" data-i18n="no">No</option>
+                <option value="yes" data-i18n="yes">Yes</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid">
+            <label>
+              <span data-i18n="history">Medical History</span>
+              <textarea id="history" rows="2" placeholder="e.g., diabetes, hypertension"></textarea>
+            </label>
+            <label>
+              <span data-i18n="allergies">Allergies</span>
+              <input id="allergies" placeholder="e.g., penicillin">
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section id="section-symptoms" class="card">
+        <h2 data-i18n="symptoms">Symptoms & Vitals</h2>
+        <div class="grid">
+          <label>
+            <span data-i18n="symptom_list">Symptoms</span>
+            <input id="symptom-input" placeholder="fever, cough, diarrhea" list="symptom-suggestions">
+            <datalist id="symptom-suggestions"></datalist>
+          </label>
+          <label>
+            <span data-i18n="temperature">Temperature (°C)</span>
+            <input type="number" id="temp" step="0.1" min="30" max="45">
+          </label>
+          <label>
+            <span data-i18n="bp">BP (mmHg)</span>
+            <input id="bp" placeholder="120/80">
+          </label>
+          <label>
+            <span data-i18n="pulse">Pulse (bpm)</span>
+            <input type="number" id="pulse" min="20" max="220">
+          </label>
+          <label>
+            <span data-i18n="spo2">SpO2 (%)</span>
+            <input type="number" id="spo2" min="50" max="100">
+          </label>
+        </div>
+        <div class="actions">
+          <button id="analyze-btn" class="primary" data-i18n="analyze">Analyze</button>
+          <button id="clear-btn" class="ghost" data-i18n="clear">Clear</button>
+          <button id="voice-btn" class="ghost" data-i18n="voice_input">Voice</button>
+        </div>
+      </section>
+
+      <section id="section-results" class="card">
+        <h2 data-i18n="results">Results</h2>
+        <div id="results"></div>
+        <div class="actions">
+          <button id="print-btn" data-i18n="print">Print</button>
+          <button id="save-btn" data-i18n="save_case">Save Case</button>
+          <button id="toggle-details-btn" class="ghost" data-i18n="other_information">Other Information ▼</button>
+        </div>
+        <div id="detailed-results" class="detailed-results" hidden>
+          <div id="detailed-content"></div>
+        </div>
+      </section>
+
+      <section id="section-dosage" class="card">
+        <h2 data-i18n="dosage_calc">Dosage & Interactions</h2>
+        <div class="grid">
+          <label>
+            <span data-i18n="drug">Drug</span>
+            <input id="drug-input" placeholder="amoxicillin" list="drug-suggestions">
+            <datalist id="drug-suggestions"></datalist>
+          </label>
+          <label>
+            <span data-i18n="dose">Dose</span>
+            <input id="dose-output" readonly>
+          </label>
+          <label>
+            <span data-i18n="interactions">Interactions</span>
+            <textarea id="interactions-output" rows="2" readonly></textarea>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="dose-btn" data-i18n="calc_dose">Calculate Dose</button>
+        </div>
+      </section>
+
+      <section id="section-kb" class="card">
+        <h2 data-i18n="knowledge_base">Local Knowledge Base</h2>
+        <div class="grid">
+          <label>
+            <span data-i18n="kb_search">Search</span>
+            <input id="kb-search" placeholder="malaria, dengue">
+          </label>
+        </div>
+        <div id="kb-results"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <small>
+      <span data-i18n="disclaimer_title">Disclaimer:</span>
+      <span data-i18n="disclaimer">This tool is for clinical decision support, not a substitute for a licensed physician. Follow local and national guidelines.</span>
+    </small>
+  </footer>
+
+
+  <script src="app.js"></script>
+</body>
+</html>

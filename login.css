@@ -1,0 +1,52 @@
+body{margin:0;overflow:hidden;font-family:'Segoe UI',sans-serif;background:#000;color:#fff}
+#scene{display:block}
+#overlay{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:10;pointer-events:none}
+.brand{position:absolute;top:24px;left:24px;display:flex;align-items:center;gap:12px;background:rgba(0,0,40,.5);padding:10px 12px;border-radius:10px;box-shadow:0 0 16px #00f;pointer-events:auto}
+.logo{width:44px;height:44px;object-fit:cover;border-radius:8px;box-shadow:0 0 10px #0ff}
+.brand .logo{width:56px;height:56px;filter:drop-shadow(0 0 8px rgba(0,255,255,.6));}
+.brand-title{margin:0;font-size:1.2rem}
+.brand-tagline{margin:0;font-size:.9rem;color:#a8c5ff}
+.login-card{width:min(420px,92vw);background:rgba(0,0,60,.6);backdrop-filter:blur(4px);border:1px solid rgba(0,255,255,.25);border-radius:14px;box-shadow:0 0 24px rgba(0,255,255,.25), 0 0 40px rgba(0,0,255,.25);padding:20px 18px;pointer-events:auto}
+.login-title{margin:.2rem 0 .2rem 0}
+.login-subtitle{margin:0 0 .6rem 0;color:#cfeaff}
+#login-form{display:flex;flex-direction:column;gap:10px}
+#login-form label{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+#login-form input{padding:10px 12px;border-radius:8px;border:1px solid rgba(0,255,255,.3);background:rgba(0,10,40,.45);color:#e6ffff}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.primary{background:#00ffff;color:#001030;border:1px solid #0ff;border-radius:8px;padding:10px 14px;cursor:pointer}
+.link{color:#9ae6ff;text-decoration:none}
+.link:hover{text-decoration:underline}
+#login-error{color:#ffb4b4;min-height:1em}
+.alt-logins{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+.alt{border-radius:8px;border:1px solid rgba(255,255,255,.2);padding:10px 12px;background:rgba(10,10,20,.4);color:#e6edf3;cursor:pointer}
+.alt.google{border-color:#34a853}
+.alt.microsoft{border-color:#2b579a}
+.alt.hospital{border-color:#22d3ee}
+.signup{display:flex;gap:8px;align-items:center;margin-top:4px;color:#cfeaff}
+.notes{margin-top:6px}
+.note{margin:.2rem 0;color:#e6ffff}
+.security{margin:0;color:#b3ffcc}
+.demo{margin-top:8px}
+.enter-btn{display:inline-block;background:#00ffff;color:#001030;text-decoration:none;padding:8px 12px;border-radius:8px;box-shadow:0 0 8px #0ff}
+.enter-btn:hover{filter:brightness(1.1)}
+
+/* Motion & Parallax */
+:root{--mx:0;--my:0;--tiltX:0;--tiltY:0}
+#overlay{transform-style:preserve-3d}
+.brand{will-change:transform;transform:translate3d(calc(var(--mx)*6px),calc(var(--my)*6px),0)}
+.login-card{will-change:transform,box-shadow;transform:translate3d(calc(var(--mx)*-8px),calc(var(--my)*-8px),0) rotateX(calc(var(--tiltY)*6deg)) rotateY(calc(var(--tiltX)*-6deg));transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease}
+.login-card:hover{transform:translate3d(calc(var(--mx)*-8px),calc(var(--my)*-8px),0) rotateX(calc(var(--tiltY)*8deg)) rotateY(calc(var(--tiltX)*-8deg))}
+
+/* Subtle interactive states */
+#login-form input{transition:border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;will-change:box-shadow,transform}
+#login-form input:hover{transform:translateZ(0) scale(1.01)}
+#login-form input:focus{outline:0;border-color:#66fcff;background:rgba(0,30,70,.55);box-shadow:0 0 0 3px rgba(0,255,255,.18)}
+.primary,.alt,.enter-btn{transition:transform .2s ease, filter .2s ease, box-shadow .25s ease;will-change:transform,filter}
+.primary:hover,.alt:hover,.enter-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,255,255,.18)}
+.primary:active,.alt:active,.enter-btn:active{transform:translateY(0)}
+.link{transition:color .2s ease, text-decoration-color .2s ease}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .brand,.login-card,#login-form input,.primary,.alt,.enter-btn{transition:none}
+}

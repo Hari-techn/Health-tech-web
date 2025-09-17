@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Google Login Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        button { padding: 10px 20px; margin: 5px; background: #4285f4; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Quick Google Login Test</h1>
+    <p>Testing with Client ID: <code>941490931919-4d74d3n7qdrcok6lpnadfqakru3f4qll.apps.googleusercontent.com</code></p>
+    
+    <div id="status" class="test">🔄 Loading Google API...</div>
+    
+    <button onclick="testGoogleLogin()">Test Google Login</button>
+    
+    <div id="result"></div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        const CLIENT_ID = '941490931919-4d74d3n7qdrcok6lpnadfqakru3f4qll.apps.googleusercontent.com';
+        
+        function updateStatus(message, isSuccess = true) {
+            const status = document.getElementById('status');
+            status.className = 'test ' + (isSuccess ? 'success' : 'error');
+            status.innerHTML = message;
+        }
+        
+        function testGoogleLogin() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="test">🔄 Testing Google Login...</div>';
+            
+            // Check if Google API is loaded
+            if (typeof google === 'undefined') {
+                updateStatus('❌ Google API not loaded', false);
+                result.innerHTML = '<div class="test error">❌ Google API not loaded. Check your internet connection.</div>';
+                return;
+            }
+            
+            if (!google.accounts) {
+                updateStatus('❌ Google accounts API not available', false);
+                result.innerHTML = '<div class="test error">❌ Google accounts API not available.</div>';
+                return;
+            }
+            
+            updateStatus('✅ Google API loaded successfully', true);
+            
+            // Initialize Google Sign-In
+            try {
+                google.accounts.id.initialize({
+                    client_id: CLIENT_ID,
+                    callback: function(response) {
+                        console.log('Google Sign-In Response:', response);
+                        result.innerHTML = '<div class="test success">✅ SUCCESS! Google Sign-In is working!</div>';
+                        
+                        // Decode the response
+                        try {
+                            const payload = JSON.parse(atob(response.credential.split('.')[1]));
+                            result.innerHTML += `
+                                <div class="test success">
+                                    <h3>User Information:</h3>
+                                    <p><strong>Name:</strong> ${payload.name}</p>
+                                    <p><strong>Email:</strong> ${payload.email}</p>
+                                    <p><strong>Picture:</strong> <img src="${payload.picture}" width="50" height="50" style="border-radius: 50%;"></p>
+                                </div>
+                            `;
+                        } catch (error) {
+                            result.innerHTML += '<div class="test error">❌ Error decoding response: ' + error.message + '</div>';
+                        }
+                    },
+                    auto_select: false
+                });
+                
+                result.innerHTML = '<div class="test success">✅ Google Sign-In initialized successfully</div>';
+                
+                // Try to prompt
+                try {
+                    google.accounts.id.prompt();
+                    result.innerHTML += '<div class="test success">✅ Google Sign-In prompt opened successfully!</div>';
+                } catch (error) {
+                    result.innerHTML += '<div class="test error">❌ Error opening prompt: ' + error.message + '</div>';
+                }
+                
+            } catch (error) {
+                updateStatus('❌ Error initializing Google Sign-In', false);
+                result.innerHTML = '<div class="test error">❌ Error initializing: ' + error.message + '</div>';
+            }
+        }
+        
+        // Auto-check when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                if (typeof google !== 'undefined' && google.accounts) {
+                    updateStatus('✅ Google API loaded successfully. Ready to test!', true);
+                } else {
+                    updateStatus('❌ Google API not loaded. Check your internet connection.', false);
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

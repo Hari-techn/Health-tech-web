@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Client ID</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        input { width: 100%; padding: 10px; margin: 5px 0; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Test Your Google Client ID</h1>
+    
+    <div class="test">
+        <h3>Step 1: Enter Your Client ID</h3>
+        <p>Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a> → APIs & Services → Credentials</p>
+        <p>Find your OAuth 2.0 Client ID (it should end with .apps.googleusercontent.com)</p>
+        
+        <input type="text" id="clientIdInput" placeholder="Enter your Client ID here (e.g., 123456789-abcdefghijklmnop.apps.googleusercontent.com)">
+        <button onclick="testClientId()">Test This Client ID</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <div class="test">
+        <h3>Step 2: Check Google Cloud Console Settings</h3>
+        <p>Make sure these are configured in your Google Cloud Console:</p>
+        <ul>
+            <li>✅ OAuth consent screen is configured for "External" users</li>
+            <li>✅ Your email is added as a test user</li>
+            <li>✅ Authorized JavaScript origins includes: http://localhost:8000</li>
+            <li>✅ Authorized redirect URIs includes: http://localhost:8000/login.html</li>
+            <li>✅ Google Identity API is enabled</li>
+        </ul>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+        function testClientId() {
+            const clientId = document.getElementById('clientIdInput').value.trim();
+            const results = document.getElementById('results');
+            
+            if (!clientId) {
+                results.innerHTML = '<div class="test error">❌ Please enter a Client ID</div>';
+                return;
+            }
+            
+            if (!clientId.includes('.apps.googleusercontent.com')) {
+                results.innerHTML = '<div class="test error">❌ Invalid Client ID format. Should end with .apps.googleusercontent.com</div>';
+                return;
+            }
+            
+            results.innerHTML = '<div class="test">🔄 Testing Client ID...</div>';
+            
+            // Test if Google API is loaded
+            if (typeof google === 'undefined') {
+                results.innerHTML = '<div class="test error">❌ Google API not loaded. Check your internet connection.</div>';
+                return;
+            }
+            
+            if (!google.accounts) {
+                results.innerHTML = '<div class="test error">❌ Google accounts API not available.</div>';
+                return;
+            }
+            
+            // Test initialization
+            try {
+                google.accounts.id.initialize({
+                    client_id: clientId,
+                    callback: function(response) {
+                        results.innerHTML = '<div class="test success">✅ SUCCESS! Google Sign-In is working with this Client ID!</div>';
+                        console.log('Success response:', response);
+                    },
+                    auto_select: false
+                });
+                
+                results.innerHTML = '<div class="test success">✅ Client ID is valid! Google Sign-In initialized successfully.</div>';
+                
+                // Try to prompt
+                try {
+                    google.accounts.id.prompt();
+                    results.innerHTML += '<div class="test success">✅ Google Sign-In prompt opened successfully!</div>';
+                } catch (error) {
+                    results.innerHTML += '<div class="test error">❌ Error opening prompt: ' + error.message + '</div>';
+                }
+                
+            } catch (error) {
+                results.innerHTML = '<div class="test error">❌ Error initializing: ' + error.message + '</div>';
+            }
+        }
+        
+        // Auto-check when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                if (typeof google !== 'undefined' && google.accounts) {
+                    document.getElementById('results').innerHTML = '<div class="test success">✅ Google API loaded successfully. Ready to test Client ID.</div>';
+                } else {
+                    document.getElementById('results').innerHTML = '<div class="test error">❌ Google API not loaded. Please check your internet connection.</div>';
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

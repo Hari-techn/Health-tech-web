@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Diagnosis Assistant - Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="overlay" role="main">
+    <header class="brand">
+      <img class="logo" src="https://sl.bing.net/gGkyqjZtgwC" alt="CikitsāTech logo"/>
+      <div class="brand-text">
+        <h1 class="brand-title">MedTech AI</h1>
+        <p class="brand-tagline">Smart Healthcare. Smarter Decisions.</p>
+      </div>
+    </header>
+
+    <section class="login-card">
+      <h2 class="login-title">Welcome Back</h2>
+      <p class="login-subtitle">Sign in to access your personalized AI-powered healthcare dashboard.</p>
+      <form id="login-form" autocomplete="off">
+        <label>Email / Username
+          <input id="login-username" name="username" required placeholder="you@hospital.org or username" />
+        </label>
+        <label>Password
+          <input id="login-password" name="password" type="password" required placeholder="Enter your password" />
+        </label>
+        <div class="actions">
+          <button type="submit" id="login-btn" class="primary">Login</button>
+          <a href="#" id="forgot-link" class="link">Forgot Password?</a>
+        </div>
+        <div id="login-error" role="alert" aria-live="assertive"></div>
+        <div class="alt-logins">
+          <button type="button" class="alt google" id="login-google">Continue with Google</button>
+          <button type="button" class="alt microsoft" id="login-microsoft">Continue with Microsoft</button>
+          <button type="button" class="alt hospital" id="login-hospital">Continue with Hospital ID</button>
+        </div>
+        
+        <!-- Alternative Google Sign-In (fallback) -->
+        <div id="g_id_onload"
+             data-client_id="941490931919-4d74d3n7qdrcok6lpnadfqakru3f4qll.apps.googleusercontent.com"
+             data-callback="handleGoogleSignIn"
+             data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin" 
+             data-type="standard" 
+             data-size="large" 
+             data-theme="outline" 
+             data-text="sign_in_with" 
+             data-shape="rectangular" 
+             data-logo_alignment="left"
+             style="margin: 10px 0; display: none;">
+        </div>
+        <div class="signup">
+          <span>New here?</span>
+          <a href="#" id="create-account" class="link">Create an Account</a>
+        </div>
+        <div class="notes">
+          <p class="note">Your secure MedTech account gives you access to AI-based diagnosis tools, patient records, and real-time insights.</p>
+          <p class="security">🔒 Your data is encrypted and HIPAA/GDPR compliant.</p>
+        </div>
+        <div class="demo">
+          <a class="enter-btn" href="medtech-home.html" title="Bypass login for demo">Enter MedTech (demo)</a>
+        </div>
+      </form>
+    </section>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/platform.js" async defer></script>
+  <script src="login.js"></script>
+</body>
+</html>
